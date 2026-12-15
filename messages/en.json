@@ -1,7 +1,13 @@
 {
-    "Hero": {
-      "eyebrow": "SOFTWARE STUDIO",
-      "subtitle": "Your idea has an X factor. We compile it.",
-      "cta": "Start a project"
-    }
+  "Hero": {
+    "eyebrow": "SOFTWARE STUDIO",
+    "subtitle": "Your idea has an X factor. We compile it.",
+    "cta": "Start a project"
+  },
+  "Nav": {
+    "services": "Services",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact us"
   }
+}

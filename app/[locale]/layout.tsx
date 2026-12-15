@@ -5,6 +5,7 @@ import { getLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import CursorGlow from "@/components/CursorGlow";
 import SmoothScroll from "@/components/SmoothScroll";
+import Navbar from "@/components/Navbar";
 import "../globals.css";
 
 const michroma = Michroma({
@@ -44,6 +45,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <SmoothScroll>
             <CursorGlow />
+            <Navbar />
             {children}
           </SmoothScroll>
         </NextIntlClientProvider>

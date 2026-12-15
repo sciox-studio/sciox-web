@@ -1,0 +1,50 @@
+import Image from "next/image";
+import { getTranslations } from "next-intl/server";
+import LanguageSwitcher from "./LanguageSwitcher";
+
+export default async function Navbar() {
+  const t = await getTranslations("Nav");
+
+  const links = [
+    { href: "#services", label: t("services") },
+    { href: "#projects", label: t("projects") },
+    { href: "#about", label: t("about") },
+  ];
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+        <a href="#">
+          <Image
+            src="/logo-sciox.svg"
+            alt="Sciox Software Studio"
+            width={879}
+            height={219}
+            className="h-9 w-auto"
+            priority
+          />
+        </a>
+
+        <ul className="hidden gap-10 text-sm text-white/70 md:flex">
+          {links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} className="transition-colors hover:text-sciox-green">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-4">
+          <LanguageSwitcher />
+          <a
+            href="#contact"
+            className="rounded-full bg-sciox-green px-5 py-2 text-sm text-sciox-black transition hover:brightness-110"
+          >
+            {t("contact")}
+          </a>
+        </div>
+      </nav>
+    </header>
+  );
+}
