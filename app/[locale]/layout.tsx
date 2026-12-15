@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import CursorGlow from "@/components/CursorGlow";
+import SmoothScroll from "@/components/SmoothScroll";
 import "../globals.css";
 
 const michroma = Michroma({
@@ -41,8 +42,10 @@ export default async function LocaleLayout({
     >
       <body className="font-sans antialiased" suppressHydrationWarning>
         <NextIntlClientProvider>
-          <CursorGlow />
-          {children}
+          <SmoothScroll>
+            <CursorGlow />
+            {children}
+          </SmoothScroll>
         </NextIntlClientProvider>
       </body>
     </html>
