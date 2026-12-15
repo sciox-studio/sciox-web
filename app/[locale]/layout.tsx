@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Michroma, Lexend } from "next/font/google";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import CursorGlow from "@/components/CursorGlow";
 import "../globals.css";
 
 const michroma = Michroma({
@@ -28,14 +28,10 @@ export function generateStaticParams() {
 
 export default async function LocaleLayout({
   children,
-  params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
+  const locale = await getLocale();
 
   return (
     <html
@@ -44,7 +40,10 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body className="font-sans antialiased" suppressHydrationWarning>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <CursorGlow />
+          {children}
+        </NextIntlClientProvider>
       </body>
     </html>
   );

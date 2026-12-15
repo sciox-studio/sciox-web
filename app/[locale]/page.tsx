@@ -1,16 +1,10 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 
-export default async function Home({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  setRequestLocale(locale);
+export default async function Home() {
   const t = await getTranslations("Hero");
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center gap-6">
+    <main className="relative z-10 min-h-screen flex flex-col items-center justify-center gap-6">
       <p className="text-sciox-green tracking-[0.3em] text-sm">
         {t("eyebrow")}
       </p>
