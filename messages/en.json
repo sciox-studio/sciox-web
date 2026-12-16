@@ -9,5 +9,27 @@
     "projects": "Projects",
     "about": "About",
     "contact": "Contact us"
+  },
+  "Services": {
+    "eyebrow": "SERVICES",
+    "title": "What we compile for you",
+    "items": {
+      "software": {
+        "title": "Custom software",
+        "description": "Systems built exactly around how your business works: automations, dashboards and internal platforms."
+      },
+      "web": {
+        "title": "Web development",
+        "description": "Fast, modern websites and web apps with a wow factor. Like this one."
+      },
+      "mobile": {
+        "title": "Mobile apps",
+        "description": "iOS and Android apps, from the idea to publishing on the App Store and Google Play."
+      },
+      "data": {
+        "title": "Data science",
+        "description": "We turn your data into decisions: analytics, dashboards and AI models."
+      }
+    }
   }
 }

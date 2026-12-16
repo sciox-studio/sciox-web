@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import GlassS from "@/components/GlassS";
+import Services from "@/components/Services";
 
 export default async function Home() {
   const t = await getTranslations("Hero");
@@ -24,8 +25,10 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Temporales: para probar el scroll suave */}
-      <section className="h-screen" />
+      {/* SERVICIOS */}
+      <Services />
+
+      {/* Temporal: para seguir probando el scroll */}
       <section className="h-screen" />
     </main>
   );

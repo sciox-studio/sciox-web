@@ -9,5 +9,27 @@
     "projects": "Proyectos",
     "about": "Nosotros",
     "contact": "Contáctanos"
+  },
+  "Services": {
+    "eyebrow": "SERVICIOS",
+    "title": "Lo que compilamos para ti",
+    "items": {
+      "software": {
+        "title": "Software a la medida",
+        "description": "Sistemas hechos exactamente para cómo funciona tu negocio: automatizaciones, paneles y plataformas internas."
+      },
+      "web": {
+        "title": "Desarrollo web",
+        "description": "Sitios y aplicaciones web rápidas, modernas y con efecto wow. Como esta."
+      },
+      "mobile": {
+        "title": "Apps móviles",
+        "description": "Apps para iOS y Android, desde la idea hasta publicarlas en App Store y Google Play."
+      },
+      "data": {
+        "title": "Ciencia de datos",
+        "description": "Convertimos tus datos en decisiones: análisis, dashboards y modelos con IA."
+      }
+    }
   }
 }
