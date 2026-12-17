@@ -11,10 +11,10 @@ export default async function Home() {
   return (
     <main className="relative z-10">
       {/* HERO: la S vive SOLO aquí adentro */}
-      <section className="relative flex h-screen items-center overflow-hidden">
+      <section className="relative flex h-svh items-end overflow-hidden md:h-screen md:items-center">
         <GlassS />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-28">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 md:pb-0 md:pt-28">
           <div className="max-w-xl">
             <p className="mb-6 text-sm tracking-[0.3em] text-sciox-green">
               {t("eyebrow")}
