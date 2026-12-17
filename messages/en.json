@@ -54,5 +54,20 @@
         "description": "Medellín's coffee community: discover, rate and share your favorite spots."
       }
     }
+  },
+  "About": {
+    "eyebrow": "ABOUT",
+    "title": "The minds behind the code",
+    "description": "Sciox is a software studio. We believe every project has an X factor: we find it, design it and compile it.",
+    "team": {
+      "marianie": {
+        "role": "Founder & CEO · Development & design",
+        "superpower": "Turns ideas into code"
+      },
+      "felipe": {
+        "role": "Co-founder · Storytelling & video",
+        "superpower": "Writes worlds"
+      }
+    }
   }
 }

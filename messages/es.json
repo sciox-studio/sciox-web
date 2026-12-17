@@ -54,5 +54,20 @@
         "description": "La comunidad de cafés de Medellín: descubre, califica y comparte tus lugares favoritos."
       }
     }
+  },
+  "About": {
+    "eyebrow": "NOSOTROS",
+    "title": "Las mentes detrás del código",
+    "description": "Sciox es un estudio de software. Creemos que cada proyecto tiene un factor X: lo encontramos, lo diseñamos y lo compilamos.",
+    "team": {
+      "marianie": {
+        "role": "Founder & CEO · Desarrollo y diseño",
+        "superpower": "Convierte ideas en código"
+      },
+      "felipe": {
+        "role": "Co-founder · Narrativa y video",
+        "superpower": "Escribe mundos"
+      }
+    }
   }
 }

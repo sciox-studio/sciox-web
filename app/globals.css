@@ -7,9 +7,25 @@
   --color-sciox-deep: #0A2E1F;
   --color-sciox-graphite: #1A1A1A;
 
-  /* Fuentes (las conectamos en el paso 5.3) */
+  /* Fuentes */
   --font-display: var(--font-michroma);
   --font-sans: var(--font-lexend);
+}
+
+@theme {
+  /* Línea de escáner que recorre la foto */
+  --animate-scan: scan 1.2s ease-in-out;
+
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(300%);
+      opacity: 1;
+    }
+  }
 }
 
 body {
