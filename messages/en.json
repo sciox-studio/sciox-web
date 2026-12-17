@@ -69,5 +69,28 @@
         "superpower": "Writes worlds"
       }
     }
+  },
+  "Contact": {
+    "eyebrow": "CONTACT",
+    "title": "Shall we compile yours?",
+    "subtitle": "Tell us your idea. We reply in under 48 hours.",
+    "command": "sciox init your-project",
+    "name": "name",
+    "email": "email",
+    "service": "service",
+    "idea": "idea",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "you@email.com",
+    "ideaPlaceholder": "I want an app that...",
+    "services": {
+      "web": "web",
+      "app": "app",
+      "software": "software",
+      "data": "data"
+    },
+    "submit": "Send",
+    "sending": "compiling",
+    "success": "Received! We'll write to you soon.",
+    "error": "Something's missing: check the fields."
   }
 }

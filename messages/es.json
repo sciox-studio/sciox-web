@@ -69,5 +69,28 @@
         "superpower": "Escribe mundos"
       }
     }
+  },
+  "Contact": {
+    "eyebrow": "CONTACTO",
+    "title": "¿Compilamos la tuya?",
+    "subtitle": "Cuéntanos tu idea. Te respondemos en menos de 48 horas.",
+    "command": "sciox init tu-proyecto",
+    "name": "nombre",
+    "email": "email",
+    "service": "servicio",
+    "idea": "idea",
+    "namePlaceholder": "Tu nombre",
+    "emailPlaceholder": "tu@correo.com",
+    "ideaPlaceholder": "Quiero una app que...",
+    "services": {
+      "web": "web",
+      "app": "app",
+      "software": "software",
+      "data": "datos"
+    },
+    "submit": "Enviar",
+    "sending": "compilando",
+    "success": "¡Recibido! Te escribimos pronto.",
+    "error": "Falta algo por compilar: revisa los campos."
   }
 }
