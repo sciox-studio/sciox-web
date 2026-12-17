@@ -3,6 +3,7 @@ import GlassS from "@/components/GlassS";
 import Services from "@/components/Services";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
+import Contact from "@/components/Contact";
 
 export default async function Home() {
   const t = await getTranslations("Hero");
@@ -33,6 +34,7 @@ export default async function Home() {
       <Services />
       <Projects />
       <About />
+      <Contact />
     </main>
   );
 }
