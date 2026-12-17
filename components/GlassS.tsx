@@ -56,17 +56,17 @@ function SShape() {
   useFrame(() => {
     if (!group.current) return;
     const { x, y } = mouse.current;
-    // En celular: casi de frente (se ve como emblema). En escritorio: ladeada
-    const baseY = isMobile ? -0.2 : -0.35;
+    // Base ladeada para que se vea el grosor 3D
+    const baseY = -0.35;
     const targetY = baseY + x * 0.15;
     const targetX = 0.1 - y * 0.08;
     group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, targetY, 0.04);
     group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, targetX, 0.04);
   });
 
-  // Celular: centrada, arriba y pequeña. Escritorio: gigante a la derecha
-  const position: [number, number, number] = isMobile ? [0, 1.4, 0] : [3.4, -0.35, 0];
-  const s = isMobile ? 0.01 : 0.026;
+  // Celular: detrás del texto, cortada por la derecha (igual que en escritorio)
+  const position: [number, number, number] = isMobile ? [1.6, 0.6, 0] : [3.4, -0.35, 0];
+  const s = isMobile ? 0.02 : 0.026;
 
   return (
     <group ref={group} position={position}>
@@ -105,7 +105,7 @@ export default function GlassS() {
   }, []);
 
   return (
-    <div ref={ref} className="pointer-events-none absolute inset-0">
+    <div ref={ref} className="pointer-events-none absolute inset-0 opacity-50 md:opacity-100">
       <Canvas
         frameloop={visible ? "always" : "never"}
         camera={{ position: [0, 0, 8], fov: 35 }}
