@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   Environment,
   Float,
@@ -24,6 +24,10 @@ const GLASS_BACKGROUND = new THREE.Color("#0D241A");
 function SShape() {
   const group = useRef<THREE.Group>(null);
   const mouse = useRef({ x: 0, y: 0 });
+
+  // ¿Pantalla vertical (celular)? aspect = ancho / alto
+  const aspect = useThree((state) => state.viewport.aspect);
+  const isMobile = aspect < 1;
 
   const geometry = useMemo(() => {
     const { paths } = new SVGLoader().parse(S_SVG);
@@ -52,15 +56,21 @@ function SShape() {
   useFrame(() => {
     if (!group.current) return;
     const { x, y } = mouse.current;
-    const targetY = -0.35 + x * 0.15;
+    // En celular: casi de frente (se ve como emblema). En escritorio: ladeada
+    const baseY = isMobile ? -0.2 : -0.35;
+    const targetY = baseY + x * 0.15;
     const targetX = 0.1 - y * 0.08;
     group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, targetY, 0.04);
     group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, targetX, 0.04);
   });
 
+  // Celular: centrada, arriba y pequeña. Escritorio: gigante a la derecha
+  const position: [number, number, number] = isMobile ? [0, 1.4, 0] : [3.4, -0.35, 0];
+  const s = isMobile ? 0.01 : 0.026;
+
   return (
-    <group ref={group} position={[3.4, -0.35, 0]}>
-      <mesh geometry={geometry} scale={[0.026, -0.026, 0.026]}>
+    <group ref={group} position={position}>
+      <mesh geometry={geometry} scale={[s, -s, s]}>
         <MeshTransmissionMaterial
           color="#B5E8CC"
           thickness={2}

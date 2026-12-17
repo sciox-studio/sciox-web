@@ -13,14 +13,14 @@ export default async function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-sciox-black/60 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-6 md:py-5">
         <a href="#">
           <Image
             src="/logo-sciox.svg"
             alt="Sciox Software Studio"
             width={879}
             height={219}
-            className="h-9 w-auto"
+            className="h-7 w-auto md:h-9"
             priority
           />
         </a>
@@ -39,7 +39,7 @@ export default async function Navbar() {
           <LanguageSwitcher />
           <a
             href="#contact"
-            className="rounded-full bg-sciox-green px-5 py-2 text-sm text-sciox-black transition hover:brightness-110"
+            className="hidden rounded-full bg-sciox-green px-5 py-2 text-sm text-sciox-black transition hover:brightness-110 sm:inline-block"
           >
             {t("contact")}
           </a>
