@@ -31,5 +31,28 @@
         "description": "Convertimos tus datos en decisiones: análisis, dashboards y modelos con IA."
       }
     }
+  },
+  "Projects": {
+    "eyebrow": "PROYECTOS",
+    "title": "Lo que estamos compilando",
+    "compiling": "compilando",
+    "success": "build exitoso",
+    "waiting": "Esperando build...",
+    "items": {
+      "juramento": {
+        "slug": "el-ultimo-juramento",
+        "name": "El Último Juramento",
+        "type": "Juego móvil · RPG con IA",
+        "status": "En desarrollo",
+        "description": "Un RPG narrativo de fantasía oscura donde la IA cuenta la historia y cada decisión cambia tu destino."
+      },
+      "parche": {
+        "slug": "parche-coffee",
+        "name": "Parche Coffee",
+        "type": "App móvil · Comunidad",
+        "status": "En desarrollo",
+        "description": "La comunidad de cafés de Medellín: descubre, califica y comparte tus lugares favoritos."
+      }
+    }
   }
 }

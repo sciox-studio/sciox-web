@@ -31,5 +31,28 @@
         "description": "We turn your data into decisions: analytics, dashboards and AI models."
       }
     }
+  },
+  "Projects": {
+    "eyebrow": "PROJECTS",
+    "title": "What we're compiling",
+    "compiling": "compiling",
+    "success": "build successful",
+    "waiting": "Waiting for build...",
+    "items": {
+      "juramento": {
+        "slug": "el-ultimo-juramento",
+        "name": "El Último Juramento",
+        "type": "Mobile game · AI RPG",
+        "status": "In development",
+        "description": "A dark fantasy narrative RPG where AI tells the story and every choice changes your fate."
+      },
+      "parche": {
+        "slug": "parche-coffee",
+        "name": "Parche Coffee",
+        "type": "Mobile app · Community",
+        "status": "In development",
+        "description": "Medellín's coffee community: discover, rate and share your favorite spots."
+      }
+    }
   }
 }
