@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import {
   Environment,
@@ -52,7 +52,6 @@ function SShape() {
   useFrame(() => {
     if (!group.current) return;
     const { x, y } = mouse.current;
-    // Base ladeada (-0.35) para que se vea el grosor + giro sutil con el mouse
     const targetY = -0.35 + x * 0.15;
     const targetX = 0.1 - y * 0.08;
     group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y, targetY, 0.04);
@@ -60,9 +59,8 @@ function SShape() {
   });
 
   return (
-    // position: corrida a la derecha → una parte queda fuera de la pantalla
-    <group ref={group} position={[3.2, -0.2, 0]}>
-      <mesh geometry={geometry} scale={[0.03, -0.03, 0.03]}>
+    <group ref={group} position={[3.4, -0.35, 0]}>
+      <mesh geometry={geometry} scale={[0.026, -0.026, 0.026]}>
         <MeshTransmissionMaterial
           color="#B5E8CC"
           thickness={2}
@@ -84,9 +82,26 @@ function SShape() {
 }
 
 export default function GlassS() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+
+  // Pausa el 3D cuando el Hero no está en pantalla (ahorra batería y temperatura)
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="pointer-events-none absolute inset-0">
-      <Canvas camera={{ position: [0, 0, 8], fov: 35 }} dpr={[1, 1.5]} gl={{ alpha: true }}>
+    <div ref={ref} className="pointer-events-none absolute inset-0">
+      <Canvas
+        frameloop={visible ? "always" : "never"}
+        camera={{ position: [0, 0, 8], fov: 35 }}
+        dpr={[1, 1.5]}
+        gl={{ alpha: true }}
+      >
         <ambientLight intensity={0.3} />
         <directionalLight position={[3, 3, 5]} intensity={1.2} />
         <pointLight position={[2, -2, 3]} color="#39FF88" intensity={3} />
@@ -96,7 +111,7 @@ export default function GlassS() {
         </Float>
 
         <Environment resolution={256}>
-          <Lightformer form="rect" intensity={1.2} color="white" position={[0, 0, 8]} scale={[6, 1.2, 1]} />
+          <Lightformer form="rect" intensity={2} color="white" position={[0, 0, 8]} scale={[6, 1.2, 1]} />
           <Lightformer form="rect" intensity={1.5} color="white" position={[0, 4, 2]} scale={[8, 0.4, 1]} />
           <Lightformer form="rect" intensity={1} color="white" position={[-5, 0, 2]} scale={[0.4, 8, 1]} />
           <Lightformer form="rect" intensity={0.8} color="#39FF88" position={[5, 0, 1]} scale={[2, 8, 1]} />

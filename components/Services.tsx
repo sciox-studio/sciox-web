@@ -11,7 +11,7 @@ export default async function Services() {
       <p className="mb-4 text-sm tracking-[0.3em] text-sciox-green">
         {t("eyebrow")}
       </p>
-      <h2 className="max-w-3xl font-display text-3xl md:text-5xl">
+      <h2 className="max-w-3xl text-balance font-display text-3xl md:text-5xl">
         {t("title")}
       </h2>
 

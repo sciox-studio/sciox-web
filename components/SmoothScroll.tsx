@@ -14,7 +14,7 @@ export default function SmoothScroll({
   children: React.ReactNode;
 }) {
   useEffect(() => {
-    const lenis = new Lenis({ duration: 1.2 });
+    const lenis = new Lenis({ duration: 1.2, anchors: { offset: -100 } });
 
     lenis.on("scroll", ScrollTrigger.update);
 
