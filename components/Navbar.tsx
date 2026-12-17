@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import LanguageSwitcher from "./LanguageSwitcher";
+import MobileMenu from "./MobileMenu";
 
 export default async function Navbar() {
   const t = await getTranslations("Nav");
@@ -35,14 +36,15 @@ export default async function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 md:gap-4">
           <LanguageSwitcher />
           <a
             href="#contact"
-            className="hidden rounded-full bg-sciox-green px-5 py-2 text-sm text-sciox-black transition hover:brightness-110 sm:inline-block"
+            className="hidden rounded-full bg-sciox-green px-5 py-2 text-sm text-sciox-black transition hover:brightness-110 md:inline-block"
           >
             {t("contact")}
           </a>
+          <MobileMenu links={links} contactLabel={t("contact")} />
         </div>
       </nav>
     </header>

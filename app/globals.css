@@ -16,6 +16,10 @@
   /* Línea de escáner que recorre la foto */
   --animate-scan: scan 1.2s ease-in-out;
 
+  /* Menú de celular: el fondo aparece y los links suben uno por uno */
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-fade-up: fade-up 0.5s ease-out both;
+
   @keyframes scan {
     0% {
       transform: translateY(-100%);
@@ -24,6 +28,26 @@
     100% {
       transform: translateY(300%);
       opacity: 1;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 }
