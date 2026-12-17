@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import CursorGlow from "@/components/CursorGlow";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
+import MusicToggle from "@/components/MusicToggle";
 import "../globals.css";
 
 const michroma = Michroma({
@@ -47,6 +48,7 @@ export default async function LocaleLayout({
             <CursorGlow />
             <Navbar />
             {children}
+            <MusicToggle />
           </SmoothScroll>
         </NextIntlClientProvider>
       </body>
