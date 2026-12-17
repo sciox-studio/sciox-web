@@ -3,6 +3,12 @@ import ProjectsTerminal from "./ProjectsTerminal";
 
 const PROJECTS = ["juramento", "parche"] as const;
 
+// Las imágenes no se traducen, por eso viven aquí y no en el JSON
+const IMAGES: Record<(typeof PROJECTS)[number], string> = {
+  juramento: "/projects/el-ultimo-juramento.png",
+  parche: "/projects/parche-coffee.png",
+};
+
 export default async function Projects() {
   const t = await getTranslations("Projects");
 
@@ -12,6 +18,7 @@ export default async function Projects() {
     type: t(`items.${key}.type`),
     status: t(`items.${key}.status`),
     description: t(`items.${key}.description`),
+    image: IMAGES[key],
   }));
 
   return (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 type Project = {
   slug: string;
@@ -8,6 +9,7 @@ type Project = {
   type: string;
   status: string;
   description: string;
+  image: string;
 };
 
 type Phase = "idle" | "typing" | "compiling" | "done";
@@ -133,7 +135,22 @@ export default function ProjectsTerminal({
       </div>
 
       {/* VISTA PREVIA DEL PROYECTO */}
-      <div className="relative flex flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-sciox-deep/40 p-8">
+      <div className="relative flex min-h-96 flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-sciox-deep/40 p-8">
+        {/* Imagen de fondo: aparece con zoom suave al terminar el build */}
+        <Image
+          key={project.slug}
+          src={project.image}
+          alt={project.name}
+          fill
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className={`object-cover object-[75%_center] transition-all duration-1000 ${
+            isDone ? "scale-100 opacity-100" : "scale-110 opacity-0"
+          }`}
+        />
+
+        {/* Degradado: oscurece la parte de abajo para que el texto se lea */}
+        <div className="absolute inset-0 bg-linear-to-t from-sciox-black via-sciox-black/40 to-transparent" />
+
         {!isDone && (
           <p className="absolute inset-0 m-auto h-fit text-center font-mono text-sm text-white/30">
             {labels.waiting}
@@ -141,7 +158,7 @@ export default function ProjectsTerminal({
         )}
 
         <div
-          className={`transition-all duration-700 ${
+          className={`relative transition-all duration-700 ${
             isDone ? "translate-y-0 opacity-100 blur-0" : "translate-y-6 opacity-0 blur-sm"
           }`}
         >
