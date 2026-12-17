@@ -1,38 +1,50 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import GlassS from "@/components/GlassS";
-import Services from "@/components/Services";
+import LanguageSwitcher from "./LanguageSwitcher";
 
-export default async function Home() {
-  const t = await getTranslations("Hero");
+export default async function Navbar() {
+  const t = await getTranslations("Nav");
+
+  const links = [
+    { href: "#services", label: t("services") },
+    { href: "#projects", label: t("projects") },
+    { href: "#about", label: t("about") },
+  ];
 
   return (
-    <main className="relative z-10">
-      {/* HERO: la S vive SOLO aquí adentro */}
-      <section className="relative flex h-screen items-center overflow-hidden">
-        <GlassS />
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-sciox-black/60 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+        <a href="#">
+          <Image
+            src="/logo-sciox.svg"
+            alt="Sciox Software Studio"
+            width={879}
+            height={219}
+            className="h-9 w-auto"
+            priority
+          />
+        </a>
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-28">
-          <div className="max-w-xl">
-            <p className="mb-6 text-sm tracking-[0.3em] text-sciox-green">
-              {t("eyebrow")}
-            </p>
-            <h1 className="font-display text-6xl">SCIOX</h1>
-            <p className="mt-6 text-lg text-white/60">{t("subtitle")}</p>
-            <a
-              href="#contact"
-              className="mt-10 inline-block rounded-full bg-sciox-green px-8 py-3 text-sciox-black transition hover:brightness-110"
-            >
-              {t("cta")}
-            </a>
-          </div>
+        <ul className="hidden gap-10 text-sm text-white/70 md:flex">
+          {links.map((link) => (
+            <li key={link.href}>
+              <a href={link.href} className="transition-colors hover:text-sciox-green">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-4">
+          <LanguageSwitcher />
+          <a
+            href="#contact"
+            className="rounded-full bg-sciox-green px-5 py-2 text-sm text-sciox-black transition hover:brightness-110"
+          >
+            {t("contact")}
+          </a>
         </div>
-      </section>
-
-      {/* SERVICIOS */}
-      <Services />
-
-      {/* Temporal: para seguir probando el scroll */}
-      <section className="h-screen" />
-    </main>
+      </nav>
+    </header>
   );
 }
