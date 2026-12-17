@@ -7,7 +7,7 @@ export default async function Contact() {
   const t = await getTranslations("Contact");
 
   return (
-    <section id="contact" className="mx-auto max-w-4xl px-6 py-32">
+    <section id="contact" className="mx-auto max-w-4xl px-6 py-20 md:py-32">
       <p className="mb-4 text-sm tracking-[0.3em] text-sciox-green">
         {t("eyebrow")}
       </p>

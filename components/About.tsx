@@ -5,7 +5,7 @@ export default async function About() {
   const t = await getTranslations("About");
 
   return (
-    <section id="about" className="mx-auto max-w-7xl px-6 py-32">
+    <section id="about" className="mx-auto max-w-7xl px-6 py-20 md:py-32">
       <p className="mb-4 text-sm tracking-[0.3em] text-sciox-green">
         {t("eyebrow")}
       </p>
@@ -14,7 +14,7 @@ export default async function About() {
       </h2>
       <p className="mt-6 max-w-2xl text-lg text-white/60">{t("description")}</p>
 
-      <div className="mt-16 grid gap-6 md:grid-cols-2">
+      <div className="mt-10 md:mt-16 grid gap-6 md:grid-cols-2">
         <TeamCard
           variable="marianie"
           name="Marianie Vásquez"

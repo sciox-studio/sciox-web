@@ -22,7 +22,7 @@ export default async function Projects() {
   }));
 
   return (
-    <section id="projects" className="mx-auto max-w-7xl px-6 py-32">
+    <section id="projects" className="mx-auto max-w-7xl px-6 py-20 md:py-32">
       <p className="mb-4 text-sm tracking-[0.3em] text-sciox-green">
         {t("eyebrow")}
       </p>

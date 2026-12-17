@@ -135,7 +135,7 @@ export default function ProjectsTerminal({
       </div>
 
       {/* VISTA PREVIA DEL PROYECTO */}
-      <div className="relative flex min-h-96 flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-sciox-deep/40 p-8">
+      <div className="relative flex min-h-72 md:min-h-96 flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-sciox-deep/40 p-8">
         {/* Imagen de fondo: aparece con zoom suave al terminar el build */}
         <Image
           key={project.slug}

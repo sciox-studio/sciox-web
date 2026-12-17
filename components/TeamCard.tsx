@@ -22,7 +22,7 @@ export default function TeamCard({
   return (
     <div className="group overflow-hidden rounded-2xl border border-white/10 bg-sciox-graphite/60 backdrop-blur-xl">
       {/* FOTO */}
-      <div className="relative aspect-4/3 overflow-hidden">
+      <div className="relative aspect-16/10 md:aspect-4/3 overflow-hidden">
         {photo ? (
           <Image
             src={photo}

@@ -7,7 +7,7 @@ export default async function Services() {
   const t = await getTranslations("Services");
 
   return (
-    <section id="services" className="mx-auto max-w-7xl px-6 py-32">
+    <section id="services" className="mx-auto max-w-7xl px-6 py-20 md:py-32">
       <p className="mb-4 text-sm tracking-[0.3em] text-sciox-green">
         {t("eyebrow")}
       </p>
@@ -15,7 +15,7 @@ export default async function Services() {
         {t("title")}
       </h2>
 
-      <div className="mt-16 grid gap-6 md:grid-cols-2">
+      <div className="mt-10 md:mt-16 grid gap-6 md:grid-cols-2">
         {SERVICES.map((key, i) => (
           <GlowCard key={key}>
             <span className="text-xs tracking-[0.3em] text-white/40">
