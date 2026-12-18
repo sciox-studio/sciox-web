@@ -1,9 +1,17 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
+// El año se calcula al publicar y queda guardado en caché.
+// (Con cacheComponents, Next.js no deja usar new Date() suelto: daría un valor distinto en cada visita)
+async function currentYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
 export default async function Footer() {
   const t = await getTranslations("Footer");
   const nav = await getTranslations("Nav");
+  const year = await currentYear();
 
   const links = [
     { href: "#services", label: nav("services") },
@@ -67,7 +75,7 @@ export default async function Footer() {
       <div className="border-t border-white/5">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6 font-mono text-xs text-white/40 md:flex-row md:justify-between">
           <p>
-            © {new Date().getFullYear()} Sciox Software Studio. {t("rights")}
+            © {year} Sciox Software Studio. {t("rights")}
           </p>
           <p>
             <span className="text-sciox-green">$</span> {t("madeIn")}
