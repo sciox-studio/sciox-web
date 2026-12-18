@@ -24,7 +24,21 @@ const lexend = Lexend({
 // La metadata (título y descripción para Google) ahora sale del JSON según el idioma
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Meta");
-  return { title: t("title"), description: t("description") };
+  return {
+    // El dominio oficial: Next.js lo usa para armar la dirección completa de la imagen al compartir
+    metadataBase: new URL("https://www.sciox.studio"),
+    title: t("title"),
+    description: t("description"),
+    // Open Graph: lo que leen WhatsApp, LinkedIn, Facebook... al compartir el link.
+    // La imagen sale sola del archivo opengraph-image.jpg de esta carpeta.
+    openGraph: {
+      title: t("title"),
+      description: t("description"),
+      siteName: "Sciox Software Studio",
+      type: "website",
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export function generateStaticParams() {
