@@ -7,8 +7,8 @@ import { preloaderBus } from "@/components/preloaderBus";
 // La imagen del vidrio mide 900 × 738
 const W = 900;
 const H = 738;
-const LANDING_MS = 1100; // lo que dura el viaje de la pantalla de carga a la portada
-const AUTO_FILL_MS = 1800; // si ya vio el preloader: lo que tardan en llenar la S
+const LANDING_MS = 1500; // lo que dura el viaje de la pantalla de carga a la portada
+const AUTO_FILL_MS = 2600; // si ya vio el preloader: lo que tardan en llenar la S
 const FREE_RATIO = 0.12; // 12% de partículas se quedan flotando por fuera
 
 // ── Shaders: el "dibujo" de cada partícula, corre en la GPU ──
@@ -112,7 +112,7 @@ export default function ParticleS() {
     const pos = new Float32Array(N * 3); // posición x, y, z (lo que dibuja Three.js)
     const vel = new Float32Array(N * 2); // velocidad x, y
     const home = new Float32Array(N * 2); // su lugar dentro de la S (0–1, relativo a la imagen)
-    const delay = new Float32Array(N); // cuándo arranca a volar (0–0.6 del progreso)
+    const delay = new Float32Array(N); // en qué % del progreso arranca a volar (las de abajo primero)
     const phase = new Float32Array(N);
     const size = new Float32Array(N);
     const alpha = new Float32Array(N);
@@ -161,6 +161,9 @@ export default function ParticleS() {
           const k = Math.floor(Math.random() * count) * 2;
           home[i * 2] = inside[k] + (Math.random() - 0.5) / 300; // + un poquito de ruido
           home[i * 2 + 1] = inside[k + 1] + (Math.random() - 0.5) / 300;
+          // Se llena como un vaso: mientras más abajo está su lugar (v cerca de 1), antes arranca.
+          // v = 1 (abajo) → delay ≈ 0   ·   v = 0 (arriba) → delay ≈ 0.5
+          delay[i] = (1 - home[i * 2 + 1]) * 0.5 + Math.random() * 0.06;
         }
         ready = true;
       })
@@ -260,7 +263,8 @@ export default function ParticleS() {
         let y = pos[i3 + 1];
 
         // ¿Ya le tocó volar? Cada una arranca en un momento distinto del progreso
-        const s = ready || free ? clamp01((fill - delay[i]) / 0.4) : 0;
+        // Rampa corta (0.25): la "línea de llenado" sube bien marcada, de abajo hacia arriba
+        const s = ready || free ? clamp01((fill - delay[i]) / 0.25) : 0;
 
         // Su lugar en la pantalla, con una ola suave adentro ("respira")
         let hx = box.x + home[i2] * box.w;
@@ -271,8 +275,8 @@ export default function ParticleS() {
         }
 
         // Resorte: la jala hacia su lugar (más fuerte a medida que le toca)
-        let ax = (hx - x) * 0.012 * s;
-        let ay = (hy - y) * 0.012 * s;
+        let ax = (hx - x) * 0.016 * s;
+        let ay = (hy - y) * 0.016 * s;
 
         // Mientras no le toca, deambula despacio
         ax += Math.sin(t * 0.6 + ph * 3) * 0.03 * (1 - s);
