@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import GlassS from "@/components/GlassS";
+import HeroS from "@/components/HeroS";
 import Process from "@/components/Process";
 import Services from "@/components/Services";
 import Projects from "@/components/Projects";
@@ -13,7 +13,7 @@ export default async function Home() {
     <main className="relative z-10">
       {/* HERO: la S vive SOLO aquí adentro */}
       <section className="relative flex h-svh items-end overflow-hidden md:h-screen md:items-center">
-        <GlassS />
+        <HeroS />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-20 md:pb-0 md:pt-28">
           <div className="max-w-xl">

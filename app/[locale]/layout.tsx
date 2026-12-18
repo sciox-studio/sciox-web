@@ -7,6 +7,7 @@ import CursorGlow from "@/components/CursorGlow";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import MusicToggle from "@/components/MusicToggle";
+import Preloader from "@/components/Preloader";
 import "../globals.css";
 
 const michroma = Michroma({
@@ -43,7 +44,14 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body className="font-sans antialiased" suppressHydrationWarning>
+        {/* Antes de pintar: si ya vio el preloader en esta visita, lo esconde */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("sciox-loaded")==="1")document.documentElement.setAttribute("data-sciox-loaded","")}catch(e){}`,
+          }}
+        />
         <NextIntlClientProvider>
+          <Preloader />
           <SmoothScroll>
             <CursorGlow />
             <Navbar />
