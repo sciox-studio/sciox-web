@@ -73,6 +73,128 @@ async function sampleInterior(): Promise<Float32Array> {
   return new Float32Array(points);
 }
 
+// ── Los "pintores": solo DIBUJAN las partículas. La física es la misma para los dos ──
+type Painter = { render: (t: number, scale: number) => void; resize: (w: number, h: number) => void; dispose: () => void };
+type Particles = { pos: Float32Array; size: Float32Array; alpha: Float32Array; phase: Float32Array };
+
+// Pintor 1 (el principal): Three.js / WebGL, dibuja miles de puntos en la tarjeta gráfica.
+// Devuelve null si el navegador no deja crear WebGL (pasa en algunas apps y iPads).
+function webglPainter(host: HTMLElement, p: Particles, w: number, h: number, dpr: number, onLost: () => void): Painter | null {
+  let renderer: THREE.WebGLRenderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+  } catch {
+    return null;
+  }
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(w, h);
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  // Cámara ortográfica de 0 a w y de 0 a h: 1 unidad = 1 píxel, el (0,0) arriba a la izquierda
+  const camera = new THREE.OrthographicCamera(0, w, 0, h, -10, 10);
+
+  const geometry = new THREE.BufferGeometry();
+  const posAttr = new THREE.BufferAttribute(p.pos, 3);
+  posAttr.setUsage(THREE.DynamicDrawUsage); // le avisa a la GPU que cambia en cada frame
+  geometry.setAttribute("position", posAttr);
+  geometry.setAttribute("aSize", new THREE.BufferAttribute(p.size, 1));
+  geometry.setAttribute("aAlpha", new THREE.BufferAttribute(p.alpha, 1));
+  geometry.setAttribute("aPhase", new THREE.BufferAttribute(p.phase, 1));
+
+  const material = new THREE.ShaderMaterial({
+    vertexShader,
+    fragmentShader,
+    uniforms: { uDpr: { value: dpr }, uTime: { value: 0 }, uScale: { value: 1 } },
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending, // los puntos que se cruzan suman luz, como neón
+  });
+  const points = new THREE.Points(geometry, material);
+  points.frustumCulled = false;
+  scene.add(points);
+
+  // Safari puede "perder" WebGL (por ejemplo, al suspender la pestaña): avisamos para cambiar de pintor
+  const canvas = renderer.domElement;
+  const handleLost = (e: Event) => {
+    e.preventDefault();
+    onLost();
+  };
+  canvas.addEventListener("webglcontextlost", handleLost);
+
+  return {
+    render(t, scale) {
+      posAttr.needsUpdate = true;
+      material.uniforms.uTime.value = t;
+      material.uniforms.uScale.value = scale;
+      renderer.render(scene, camera);
+    },
+    resize(nw, nh) {
+      renderer.setSize(nw, nh);
+      camera.right = nw;
+      camera.bottom = nh;
+      camera.updateProjectionMatrix();
+    },
+    dispose() {
+      canvas.removeEventListener("webglcontextlost", handleLost);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      canvas.remove();
+    },
+  };
+}
+
+// Pintor 2 (plan B): Canvas 2D. Funciona en TODOS los navegadores.
+// Dibuja un "punto de luz" una sola vez y lo estampa en cada partícula.
+function canvas2dPainter(host: HTMLElement, p: Particles, w: number, h: number, dpr: number): Painter {
+  const canvas = document.createElement("canvas");
+  canvas.style.width = "100%";
+  canvas.style.height = "100%";
+  host.appendChild(canvas);
+  const ctx = canvas.getContext("2d")!;
+
+  // El "sello": un punto con centro blanco verdoso y borde verde que se desvanece
+  const sprite = document.createElement("canvas");
+  sprite.width = sprite.height = 32;
+  const s = sprite.getContext("2d")!;
+  const g = s.createRadialGradient(16, 16, 0, 16, 16, 16);
+  g.addColorStop(0, "rgba(230, 255, 240, 1)");
+  g.addColorStop(0.35, "rgba(57, 255, 136, 0.9)");
+  g.addColorStop(1, "rgba(57, 255, 136, 0)");
+  s.fillStyle = g;
+  s.fillRect(0, 0, 32, 32);
+
+  let cw = w;
+  let ch = h;
+  const resize = (nw: number, nh: number) => {
+    cw = nw;
+    ch = nh;
+    canvas.width = Math.round(nw * dpr);
+    canvas.height = Math.round(nh * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize(w, h);
+
+  return {
+    render(t, scale) {
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.globalCompositeOperation = "lighter"; // igual que en WebGL: los puntos suman luz
+      for (let i = 0; i < p.size.length; i++) {
+        const breathe = 0.8 + 0.2 * Math.sin(t * 1.6 + p.phase[i]);
+        const d = p.size[i] * scale * breathe * 1.3;
+        ctx.globalAlpha = p.alpha[i] * breathe;
+        ctx.drawImage(sprite, p.pos[i * 3] - d / 2, p.pos[i * 3 + 1] - d / 2, d, d);
+      }
+      ctx.globalAlpha = 1;
+    },
+    resize,
+    dispose() {
+      canvas.remove();
+    },
+  };
+}
+
 export default function ParticleS() {
   const wrap = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLDivElement>(null);
@@ -101,16 +223,7 @@ export default function ParticleS() {
     let vw = wrapEl.clientWidth;
     let vh = wrapEl.clientHeight;
 
-    // ── Three.js: un renderer transparente y una cámara que mide en píxeles ──
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: "high-performance" });
     const dpr = Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2);
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(vw, vh);
-    hostEl.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    // Cámara ortográfica de 0 a vw y de 0 a vh: 1 unidad = 1 píxel, el (0,0) arriba a la izquierda
-    const camera = new THREE.OrthographicCamera(0, vw, 0, vh, -10, 10);
 
     // ── Datos de cada partícula ──
     const pos = new Float32Array(N * 3); // posición x, y, z (lo que dibuja Three.js)
@@ -135,25 +248,17 @@ export default function ParticleS() {
       home[i * 2 + 1] = free ? -0.3 + Math.random() * 1.6 : 0.5;
     }
 
-    const geometry = new THREE.BufferGeometry();
-    const posAttr = new THREE.BufferAttribute(pos, 3);
-    posAttr.setUsage(THREE.DynamicDrawUsage); // le avisa a la GPU que cambia en cada frame
-    geometry.setAttribute("position", posAttr);
-    geometry.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
-    geometry.setAttribute("aAlpha", new THREE.BufferAttribute(alpha, 1));
-    geometry.setAttribute("aPhase", new THREE.BufferAttribute(phase, 1));
-
-    const material = new THREE.ShaderMaterial({
-      vertexShader,
-      fragmentShader,
-      uniforms: { uDpr: { value: dpr }, uTime: { value: 0 }, uScale: { value: 1 } },
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending, // los puntos que se cruzan suman luz, como neón
-    });
-    const points = new THREE.Points(geometry, material);
-    points.frustumCulled = false;
-    scene.add(points);
+    // ── El pintor: WebGL si el navegador lo permite; si no (o si se pierde), Canvas 2D ──
+    // (Para probar el plan B a propósito: abre la página con ?2d al final de la URL)
+    const particles = { pos, size, alpha, phase };
+    const force2d = new URLSearchParams(window.location.search).has("2d");
+    const use2d = () => {
+      painter.dispose();
+      painter = canvas2dPainter(hostEl, particles, vw, vh, dpr);
+    };
+    let painter: Painter =
+      (!force2d && webglPainter(hostEl, particles, vw, vh, dpr, use2d)) ||
+      canvas2dPainter(hostEl, particles, vw, vh, dpr);
 
     // Cuando la imagen del gel carga, cada partícula interior recibe su lugar
     let ready = false;
@@ -201,10 +306,7 @@ export default function ParticleS() {
     const onResize = () => {
       vw = wrapEl.clientWidth;
       vh = wrapEl.clientHeight;
-      renderer.setSize(vw, vh);
-      camera.right = vw;
-      camera.bottom = vh;
-      camera.updateProjectionMatrix();
+      painter.resize(vw, vh);
       dimmed = isMobile || vh > vw;
       measureHero();
     };
@@ -312,10 +414,7 @@ export default function ParticleS() {
         pos[i3 + 1] = y;
       }
 
-      posAttr.needsUpdate = true;
-      material.uniforms.uTime.value = t;
-      material.uniforms.uScale.value = scale;
-      renderer.render(scene, camera);
+      painter.render(t, scale);
       raf = requestAnimationFrame(loop);
     };
 
@@ -341,10 +440,7 @@ export default function ParticleS() {
       window.removeEventListener("pointerup", onLeave);
       document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("resize", onResize);
-      geometry.dispose();
-      material.dispose();
-      renderer.dispose();
-      renderer.domElement.remove();
+      painter.dispose();
     };
   }, []);
 
