@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import GlassS from "@/components/GlassS";
+import Process from "@/components/Process";
 import Services from "@/components/Services";
 import Projects from "@/components/Projects";
 import About from "@/components/About";
@@ -31,6 +32,7 @@ export default async function Home() {
         </div>
       </section>
 
+      <Process />
       <Services />
       <Projects />
       <About />

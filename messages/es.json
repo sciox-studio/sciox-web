@@ -92,5 +92,29 @@
     "sending": "compilando",
     "success": "¡Recibido! Te escribimos pronto.",
     "error": "Falta algo por compilar: revisa los campos."
+  },
+  "Process": {
+    "steps": [
+      {
+        "label": "IDEA",
+        "title": "Tu idea tiene un factor X",
+        "text": "Todo empieza con una conversación. Escuchamos tu idea y encontramos lo que la hace única."
+      },
+      {
+        "label": "DISEÑO",
+        "title": "La diseñamos",
+        "text": "La convertimos en pantallas, flujos y una experiencia que se siente bien desde el primer toque."
+      },
+      {
+        "label": "CÓDIGO",
+        "title": "La compilamos",
+        "text": "Código moderno, rápido y escalable. Sin plantillas: hecho a la medida."
+      },
+      {
+        "label": "LANZAMIENTO",
+        "title": "La lanzamos al mundo",
+        "text": "Publicamos en la web, App Store y Google Play, y seguimos contigo después del lanzamiento."
+      }
+    ]
   }
 }

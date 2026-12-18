@@ -92,5 +92,29 @@
     "sending": "compiling",
     "success": "Received! We'll write to you soon.",
     "error": "Something's missing: check the fields."
+  },
+  "Process": {
+    "steps": [
+      {
+        "label": "IDEA",
+        "title": "Your idea has an X factor",
+        "text": "It all starts with a conversation. We listen to your idea and find what makes it unique."
+      },
+      {
+        "label": "DESIGN",
+        "title": "We design it",
+        "text": "We turn it into screens, flows and an experience that feels right from the first tap."
+      },
+      {
+        "label": "CODE",
+        "title": "We compile it",
+        "text": "Modern, fast and scalable code. No templates: custom-built."
+      },
+      {
+        "label": "LAUNCH",
+        "title": "We launch it to the world",
+        "text": "We ship to the web, the App Store and Google Play, and stay with you after launch."
+      }
+    ]
   }
 }
