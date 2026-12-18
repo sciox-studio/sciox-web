@@ -85,13 +85,17 @@ export default function ParticleS() {
     const glassBox = boxEl.current!;
     const hostEl = host.current!;
 
-    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches; // celular
+    const isTouch = window.matchMedia("(pointer: coarse)").matches; // celular o tablet (se usa con el dedo)
+    // Vertical (más alta que ancha): la S va tenue detrás del texto, como en celular. Se recalcula al girar
+    let dimmed = isMobile || window.innerHeight > window.innerWidth;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const skipped = document.documentElement.hasAttribute("data-sciox-loaded");
 
-    const N = isMobile ? 1800 : 4500; // menos partículas en celular = más fluido
+    // Menos partículas en pantallas táctiles = más fluido en celular y tablet
+    const N = isMobile ? 1800 : isTouch ? 2600 : 4500;
     const NFREE = Math.round(N * FREE_RATIO);
-    const REPEL_R = isMobile ? 60 : 90; // radio en px donde el mouse/dedo las empuja
+    const REPEL_R = isMobile ? 60 : isTouch ? 80 : 90; // radio en px donde el mouse/dedo las empuja
     const REPEL_R2 = REPEL_R * REPEL_R;
 
     let vw = wrapEl.clientWidth;
@@ -201,6 +205,7 @@ export default function ParticleS() {
       camera.right = vw;
       camera.bottom = vh;
       camera.updateProjectionMatrix();
+      dimmed = isMobile || vh > vw;
       measureHero();
     };
 
@@ -246,7 +251,7 @@ export default function ParticleS() {
       // Mientras carga, la capa va ENCIMA de la pantalla negra; después, detrás del texto
       const onTop = travel < 1 && !skipped;
       wrapEl.style.zIndex = onTop ? "110" : "5";
-      wrapEl.style.opacity = String(isMobile ? lerp(1, 0.6, travel) : 1);
+      wrapEl.style.opacity = String(dimmed ? lerp(1, 0.6, travel) : 1);
 
       // El vidrio sigue a la caja
       glassBox.style.transform = `translate(${box.x}px, ${box.y}px) scale(${box.w / W})`;
@@ -351,10 +356,10 @@ export default function ParticleS() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 top-0 z-110 h-svh overflow-hidden md:h-screen"
     >
-      {/* Lugar invisible: marca dónde vive la S en la portada (mismo sitio que antes) */}
+      {/* Lugar invisible: marca dónde vive la S en la portada. portrait: = tablet vertical */}
       <div
         ref={slot}
-        className="absolute top-[38%] left-[119%] aspect-900/738 h-[71svh] -translate-x-1/2 -translate-y-1/2 md:top-[57%] md:left-[88%] md:h-[92vh]"
+        className="absolute top-[38%] left-[119%] aspect-900/738 h-[71svh] -translate-x-1/2 -translate-y-1/2 md:top-[57%] md:left-[88%] md:h-[92vh] md:portrait:top-[30%] md:portrait:left-[92%] md:portrait:h-[52svh]"
       />
 
       {/* El vidrio vacío: el contenedor. El JS lo mueve y escala */}
