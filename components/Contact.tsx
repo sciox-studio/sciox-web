@@ -19,6 +19,7 @@ export default async function Contact() {
       <div className="mt-12">
         <ContactTerminal
           labels={{
+            window: t("window"),
             command: t("command"),
             name: t("name"),
             email: t("email"),

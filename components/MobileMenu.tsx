@@ -8,9 +8,11 @@ type Link = { href: string; label: string };
 export default function MobileMenu({
   links,
   contactLabel,
+  labels,
 }: {
   links: Link[];
   contactLabel: string;
+  labels: { open: string; close: string };
 }) {
   const [open, setOpen] = useState(false);
 
@@ -31,7 +33,7 @@ export default function MobileMenu({
       {/* BOTÓN HAMBURGUESA: 3 líneas que se convierten en X */}
       <button
         onClick={() => setOpen(!open)}
-        aria-label={open ? "Cerrar menú" : "Abrir menú"}
+        aria-label={open ? labels.close : labels.open}
         aria-expanded={open}
         className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
       >

@@ -37,7 +37,7 @@
     "title": "What we're compiling",
     "compiling": "compiling",
     "success": "build successful",
-    "waiting": "Waiting for build...",
+    "waiting": "Compiling preview...",
     "items": {
       "juramento": {
         "slug": "el-ultimo-juramento",
@@ -66,9 +66,14 @@
       },
       "felipe": {
         "role": "Co-founder · Storytelling & video",
-        "superpower": "Writes worlds"
+        "superpower": "Writes worlds",
+        "stack": [
+          "Storytelling",
+          "Video editing"
+        ]
       }
-    }
+    },
+    "linkedin": "{name}'s LinkedIn"
   },
   "Contact": {
     "eyebrow": "CONTACT",
@@ -91,7 +96,8 @@
     "submit": "Send",
     "sending": "compiling",
     "success": "Received! We'll write to you soon.",
-    "error": "Something's missing: check the fields."
+    "error": "Something's missing: check the fields.",
+    "window": "sciox — new-project"
   },
   "Process": {
     "steps": [
@@ -116,5 +122,26 @@
         "text": "We ship to the web, the App Store and Google Play, and stay with you after launch."
       }
     ]
+  },
+  "Meta": {
+    "title": "Sciox Software Studio",
+    "description": "Custom software, web development, mobile apps and data science. Your idea has an X factor: we compile it."
+  },
+  "Music": {
+    "play": "Play music",
+    "pause": "Pause music"
+  },
+  "Menu": {
+    "open": "Open menu",
+    "close": "Close menu",
+    "home": "Go to home"
+  },
+  "Footer": {
+    "tagline": "Your idea has an X factor. We compile it.",
+    "explore": "Explore",
+    "follow": "Follow us",
+    "madeIn": "Made with code in Medellín, Colombia.",
+    "rights": "All rights reserved.",
+    "cta": "Got an idea? Let’s talk"
   }
 }

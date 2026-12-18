@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 
 const VOLUME = 0.35;
 
@@ -8,6 +9,7 @@ export default function MusicToggle() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const fadeRef = useRef(0);
   const [playing, setPlaying] = useState(false);
+  const t = useTranslations("Music");
 
   // Sube o baja el volumen poco a poco (fade) en vez de golpe
   function fadeTo(target: number, onDone?: () => void) {
@@ -53,7 +55,7 @@ export default function MusicToggle() {
 
       <button
         onClick={toggle}
-        aria-label={playing ? "Pausar música" : "Reproducir música"}
+        aria-label={playing ? t("pause") : t("play")}
         aria-pressed={playing}
         className="fixed right-5 bottom-5 z-50 flex items-center gap-3 rounded-full border border-white/10 bg-sciox-black/60 px-4 py-2.5 font-mono text-xs backdrop-blur-md transition hover:border-sciox-green/50 md:right-6 md:bottom-6"
       >

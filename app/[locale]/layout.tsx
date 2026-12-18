@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Michroma, Lexend } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import CursorGlow from "@/components/CursorGlow";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -21,10 +21,11 @@ const lexend = Lexend({
   variable: "--font-lexend",
 });
 
-export const metadata: Metadata = {
-  title: "Sciox Software Studio",
-  description: "Custom software, web & mobile apps, and data science.",
-};
+// La metadata (título y descripción para Google) ahora sale del JSON según el idioma
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Meta");
+  return { title: t("title"), description: t("description") };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from "react";
 import { sendContact, type ContactState } from "@/actions/contact";
 
 type Labels = {
+  window: string;
   command: string;
   name: string;
   email: string;
@@ -52,7 +53,7 @@ export default function ContactTerminal({ labels }: { labels: Labels }) {
         <span className="h-3 w-3 rounded-full bg-white/15" />
         <span className="h-3 w-3 rounded-full bg-white/15" />
         <span className="h-3 w-3 rounded-full bg-sciox-green/70" />
-        <span className="ml-3 text-xs text-white/40">sciox — nuevo-proyecto</span>
+        <span className="ml-3 text-xs text-white/40">{labels.window}</span>
       </div>
 
       <div className="space-y-6 p-6 md:p-8">

@@ -5,6 +5,7 @@ import MobileMenu from "./MobileMenu";
 
 export default async function Navbar() {
   const t = await getTranslations("Nav");
+  const tm = await getTranslations("Menu");
 
   const links = [
     { href: "#services", label: t("services") },
@@ -15,7 +16,7 @@ export default async function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-sciox-black/60 backdrop-blur-md">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-6 md:py-5">
-        <a href="#">
+        <a href="#inicio" aria-label={tm("home")}>
           <Image
             src="/logo-sciox.svg"
             alt="Sciox Software Studio"
@@ -44,7 +45,7 @@ export default async function Navbar() {
           >
             {t("contact")}
           </a>
-          <MobileMenu links={links} contactLabel={t("contact")} />
+          <MobileMenu links={links} contactLabel={t("contact")} labels={{ open: tm("open"), close: tm("close") }} />
         </div>
       </nav>
     </header>

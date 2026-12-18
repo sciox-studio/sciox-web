@@ -38,7 +38,7 @@ export default function ProjectsTerminal({
         setPhase("typing");
         observer.disconnect();
       }
-    }, { threshold: 0.4 });
+    }, { threshold: 0.15 }); // 15%: basta con que se asome (antes 40% y en pantallas bajitas nunca pasaba)
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -136,7 +136,7 @@ export default function ProjectsTerminal({
 
       {/* VISTA PREVIA DEL PROYECTO */}
       <div className="relative flex min-h-72 md:min-h-96 flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-sciox-deep/40 p-8">
-        {/* Imagen de fondo: aparece con zoom suave al terminar el build */}
+        {/* Imagen de fondo: mientras compila se ve borrosa y oscura; al terminar, nítida */}
         <Image
           key={project.slug}
           src={project.image}
@@ -144,7 +144,7 @@ export default function ProjectsTerminal({
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
           className={`object-cover object-[75%_center] transition-all duration-1000 ${
-            isDone ? "scale-100 opacity-100" : "scale-110 opacity-0"
+            isDone ? "scale-100 opacity-100 blur-0" : "scale-110 opacity-30 blur-md"
           }`}
         />
 
@@ -152,7 +152,8 @@ export default function ProjectsTerminal({
         <div className="absolute inset-0 bg-linear-to-t from-sciox-black via-sciox-black/40 to-transparent" />
 
         {!isDone && (
-          <p className="absolute inset-0 m-auto h-fit text-center font-mono text-sm text-white/30">
+          <p className="absolute inset-0 m-auto flex h-fit items-center justify-center gap-2 font-mono text-sm text-white/60">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-sciox-green" />
             {labels.waiting}
           </p>
         )}

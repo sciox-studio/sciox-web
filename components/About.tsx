@@ -23,12 +23,13 @@ export default async function About() {
           superpower={t("team.marianie.superpower")}
           photo="/team/marianie.jpg"
           linkedin="https://www.linkedin.com/in/marianie-v%C3%A1squez-749a91199/"
+          linkedinLabel={t("linkedin", { name: "Marianie" })}
         />
         <TeamCard
           variable="felipe"
           name="Felipe"
           role={t("team.felipe.role")}
-          stack={["Storytelling", "Video editing"]}
+          stack={t.raw("team.felipe.stack") as string[]}
           superpower={t("team.felipe.superpower")}
           // photo="/team/felipe.jpg"         ← cuando tengas su foto
           // linkedin="https://linkedin.com/in/..." ← cuando tengas su link

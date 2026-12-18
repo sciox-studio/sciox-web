@@ -1,0 +1,79 @@
+import Image from "next/image";
+import { getTranslations } from "next-intl/server";
+
+export default async function Footer() {
+  const t = await getTranslations("Footer");
+  const nav = await getTranslations("Nav");
+
+  const links = [
+    { href: "#services", label: nav("services") },
+    { href: "#projects", label: nav("projects") },
+    { href: "#about", label: nav("about") },
+    { href: "#contact", label: nav("contact") },
+  ];
+
+  const social = [
+    { href: "https://www.linkedin.com/company/sciox-software-studio", label: "LinkedIn" },
+    { href: "https://github.com/sciox-studio", label: "GitHub" },
+  ];
+
+  return (
+    <footer className="border-t border-white/10">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-[2fr_1fr_1fr] md:py-20">
+        {/* MARCA */}
+        <div>
+          <a href="#inicio" className="inline-block">
+            <Image src="/logo-sciox.svg" alt="Sciox Software Studio" width={879} height={219} className="h-8 w-auto" />
+          </a>
+          <p className="mt-6 max-w-sm text-white/50">{t("tagline")}</p>
+          <a
+            href="#contact"
+            className="mt-8 inline-block rounded-full border border-sciox-green/40 px-6 py-2.5 text-sm text-sciox-green transition hover:bg-sciox-green hover:text-sciox-black"
+          >
+            {t("cta")} →
+          </a>
+        </div>
+
+        {/* NAVEGACIÓN */}
+        <nav>
+          <p className="mb-4 font-mono text-xs tracking-[0.3em] text-sciox-green uppercase">{t("explore")}</p>
+          <ul className="space-y-3 text-sm text-white/60">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="transition hover:text-sciox-green">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* REDES */}
+        <div>
+          <p className="mb-4 font-mono text-xs tracking-[0.3em] text-sciox-green uppercase">{t("follow")}</p>
+          <ul className="space-y-3 text-sm text-white/60">
+            {social.map((s) => (
+              <li key={s.href}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="transition hover:text-sciox-green">
+                  {s.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* LÍNEA FINAL: derechos + firma tipo terminal */}
+      <div className="border-t border-white/5">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6 font-mono text-xs text-white/40 md:flex-row md:justify-between">
+          <p>
+            © {new Date().getFullYear()} Sciox Software Studio. {t("rights")}
+          </p>
+          <p>
+            <span className="text-sciox-green">$</span> {t("madeIn")}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

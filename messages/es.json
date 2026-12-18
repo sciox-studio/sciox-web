@@ -1,6 +1,6 @@
 {
   "Hero": {
-    "eyebrow": "SOFTWARE STUDIO",
+    "eyebrow": "ESTUDIO DE SOFTWARE",
     "subtitle": "Tu idea tiene un factor X. Nosotros lo compilamos.",
     "cta": "Iniciar proyecto"
   },
@@ -37,7 +37,7 @@
     "title": "Lo que estamos compilando",
     "compiling": "compilando",
     "success": "build exitoso",
-    "waiting": "Esperando build...",
+    "waiting": "Compilando vista previa...",
     "items": {
       "juramento": {
         "slug": "el-ultimo-juramento",
@@ -61,14 +61,19 @@
     "description": "Sciox es un estudio de software. Creemos que cada proyecto tiene un factor X: lo encontramos, lo diseñamos y lo compilamos.",
     "team": {
       "marianie": {
-        "role": "Founder & CEO · Desarrollo y diseño",
+        "role": "Fundadora y CEO · Desarrollo y diseño",
         "superpower": "Convierte ideas en código"
       },
       "felipe": {
-        "role": "Co-founder · Narrativa y video",
-        "superpower": "Escribe mundos"
+        "role": "Cofundador · Narrativa y video",
+        "superpower": "Escribe mundos",
+        "stack": [
+          "Narrativa",
+          "Edición de video"
+        ]
       }
-    }
+    },
+    "linkedin": "LinkedIn de {name}"
   },
   "Contact": {
     "eyebrow": "CONTACTO",
@@ -91,7 +96,8 @@
     "submit": "Enviar",
     "sending": "compilando",
     "success": "¡Recibido! Te escribimos pronto.",
-    "error": "Falta algo por compilar: revisa los campos."
+    "error": "Falta algo por compilar: revisa los campos.",
+    "window": "sciox — nuevo-proyecto"
   },
   "Process": {
     "steps": [
@@ -116,5 +122,26 @@
         "text": "Publicamos en la web, App Store y Google Play, y seguimos contigo después del lanzamiento."
       }
     ]
+  },
+  "Meta": {
+    "title": "Sciox Software Studio",
+    "description": "Software a la medida, desarrollo web, apps móviles y ciencia de datos. Tu idea tiene un factor X: nosotros lo compilamos."
+  },
+  "Music": {
+    "play": "Reproducir música",
+    "pause": "Pausar música"
+  },
+  "Menu": {
+    "open": "Abrir menú",
+    "close": "Cerrar menú",
+    "home": "Ir al inicio"
+  },
+  "Footer": {
+    "tagline": "Tu idea tiene un factor X. Nosotros lo compilamos.",
+    "explore": "Explorar",
+    "follow": "Síguenos",
+    "madeIn": "Hecho con código en Medellín, Colombia.",
+    "rights": "Todos los derechos reservados.",
+    "cta": "¿Tienes una idea? Hablemos"
   }
 }
