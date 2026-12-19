@@ -361,9 +361,19 @@ export default function ParticleS() {
         raf = requestAnimationFrame(loop);
       };
 
+      let lastLog = -1; // diagnóstico: último 25% reportado
       const step = (now: number) => {
         const t = (now - start) / 1000;
         const bus = preloaderBus.get();
+        if (debug) {
+          // Cada 25% de la carga: en qué fase va, cuánto lleva y cómo está la capa
+          const mark = Math.floor((bus.p ?? 0) * 4);
+          if (mark !== lastLog) {
+            lastLog = mark;
+            const cs = getComputedStyle(wrapEl);
+            log(`${bus.phase} ${Math.round((bus.p ?? 0) * 100)}% · capa z=${cs.zIndex} · vidrio ${glassBox.style.opacity || "0"} · listo ${ready}`);
+          }
+        }
 
         // 1. ¿Cuánto se ha llenado? (0 = nada, 1 = llena)
         let fill: number;
@@ -490,12 +500,14 @@ export default function ParticleS() {
 
   return (
     // Vive pegada arriba del documento (no dentro de <main>) para poder ponerse
-    // ENCIMA de la pantalla de carga mientras carga, y DETRÁS del texto después
+    // ENCIMA de la pantalla de carga mientras carga, y DETRÁS del texto después.
+    // transform-gpu (translateZ(0)) le da su propia capa de GPU: sin eso, Safari en iPad
+    // a veces pinta la pantalla de carga (fixed) encima de las partículas aunque tengan más z-index.
     <>
       <div
         ref={wrap}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-110 h-svh overflow-hidden md:h-screen"
+        className="pointer-events-none absolute inset-x-0 top-0 z-110 h-svh transform-gpu overflow-hidden md:h-screen"
         style={failed ? { zIndex: 5 } : undefined}
       >
         {/* Lugar invisible: marca dónde vive la S en la portada. portrait: = tablet vertical */}
