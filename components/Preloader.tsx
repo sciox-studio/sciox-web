@@ -9,7 +9,7 @@ import { preloaderBus } from "@/components/preloaderBus";
 gsap.registerPlugin(useGSAP);
 
 const KEY = "sciox-loaded"; // marca en sessionStorage: "ya vio el preloader"
-const DURATION = 3.8; // segundos de carga (más pausado para que se vea el llenado)
+const DURATION = 2.0; // segundos de carga (antes 3.8: se sentía lento)
 
 // El Preloader ahora solo pone el fondo negro y el "compilando… %".
 // Las partículas y el vidrio los dibuja <ParticleS />, que lee el progreso del bus.
@@ -58,7 +58,7 @@ export default function Preloader() {
       const counter = { v: 0 };
 
       const tl = gsap.timeline({
-        delay: 0.3, // le da un respiro a las partículas para arrancar
+        delay: 0.15, // le da un respiro a las partículas para arrancar
         onComplete: () => {
           release();
           try {
@@ -90,12 +90,12 @@ export default function Preloader() {
       });
 
       // 2. Se va el texto y la S arranca su viaje a la portada
-      tl.to(".loader-text", { opacity: 0, y: 10, duration: 0.3 });
+      tl.to(".loader-text", { opacity: 0, y: 10, duration: 0.2 });
       tl.add(() => preloaderBus.set({ phase: "landing" }));
 
-      // 3. El fondo negro se desvanece mientras la S viaja (el viaje dura 1.5 s)
-      tl.to(root.current, { backgroundColor: "rgba(8, 8, 8, 0)", duration: 1.2 });
-      tl.to({}, { duration: 0.4 });
+      // 3. El fondo negro se desvanece mientras la S viaja (el viaje dura 0.9 s)
+      tl.to(root.current, { backgroundColor: "rgba(8, 8, 8, 0)", duration: 0.7 });
+      tl.to({}, { duration: 0.2 });
 
       return release;
     },

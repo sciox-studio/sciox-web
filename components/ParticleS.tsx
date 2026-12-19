@@ -7,8 +7,8 @@ import { preloaderBus } from "@/components/preloaderBus";
 // La imagen del vidrio mide 900 × 738
 const W = 900;
 const H = 738;
-const LANDING_MS = 1500; // lo que dura el viaje de la pantalla de carga a la portada
-const AUTO_FILL_MS = 2600; // si ya vio el preloader: lo que tardan en llenar la S
+const LANDING_MS = 900; // lo que dura el viaje de la pantalla de carga a la portada
+const AUTO_FILL_MS = 1500; // si ya vio el preloader: lo que tardan en llenar la S
 const FREE_RATIO = 0.12; // 12% de partículas se quedan flotando por fuera
 
 // ── Shaders: el "dibujo" de cada partícula, corre en la GPU ──
@@ -434,8 +434,8 @@ export default function ParticleS() {
           }
 
           // Resorte: la jala hacia su lugar (más fuerte a medida que le toca)
-          let ax = (hx - x) * 0.016 * s;
-          let ay = (hy - y) * 0.016 * s;
+          let ax = (hx - x) * 0.022 * s; // 0.022: llegan más rápido a su lugar (antes 0.016)
+          let ay = (hy - y) * 0.022 * s;
 
           // Mientras no le toca, deambula despacio
           ax += Math.sin(t * 0.6 + ph * 3) * 0.03 * (1 - s);
