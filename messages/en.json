@@ -1,7 +1,7 @@
 {
   "Hero": {
     "eyebrow": "SOFTWARE STUDIO",
-    "subtitle": "Your idea has an X factor. We compile it.",
+    "subtitle": "We design and build what you imagine.",
     "cta": "Start a project"
   },
   "Nav": {
@@ -21,7 +21,7 @@
       },
       "web": {
         "title": "Web development",
-        "description": "Fast, modern websites and web apps with a wow factor. Like this one."
+        "description": "Fast, modern websites and web apps that make people say wow. Like this one."
       },
       "mobile": {
         "title": "Mobile apps",
@@ -59,7 +59,7 @@
   "About": {
     "eyebrow": "ABOUT",
     "title": "The minds behind the code",
-    "description": "Sciox is a software studio. We believe every project has an X factor: we find it, design it and compile it.",
+    "description": "Sciox is a software studio. We don't just deliver code: we deliver projects with something special, because we believe serious technology can also be creative.",
     "team": {
       "marianie": {
         "role": "Founder & CEO · Development & design",
@@ -105,7 +105,7 @@
     "steps": [
       {
         "label": "IDEA",
-        "title": "Your idea has an X factor",
+        "title": "We listen to your idea",
         "text": "It all starts with a conversation. We listen to your idea and find what makes it unique."
       },
       {
@@ -127,7 +127,7 @@
   },
   "Meta": {
     "title": "Sciox Software Studio",
-    "description": "Custom software, web development, mobile apps and data science. Your idea has an X factor: we compile it."
+    "description": "Custom software, websites, mobile apps and artificial intelligence. Science to solve your unknown, one cycle at a time."
   },
   "Music": {
     "play": "Play music",
@@ -139,7 +139,7 @@
     "home": "Go to home"
   },
   "Footer": {
-    "tagline": "Your idea has an X factor. We compile it.",
+    "tagline": "Code. Create. Play.",
     "explore": "Explore",
     "follow": "Follow us",
     "madeIn": "Made with code in Medellín, Colombia.",

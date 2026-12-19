@@ -1,7 +1,7 @@
 {
   "Hero": {
     "eyebrow": "ESTUDIO DE SOFTWARE",
-    "subtitle": "Tu idea tiene un factor X. Nosotros lo compilamos.",
+    "subtitle": "Diseñamos y programamos lo que imaginas.",
     "cta": "Iniciar proyecto"
   },
   "Nav": {
@@ -59,7 +59,7 @@
   "About": {
     "eyebrow": "NOSOTROS",
     "title": "Las mentes detrás del código",
-    "description": "Sciox es un estudio de software. Creemos que cada proyecto tiene un factor X: lo encontramos, lo diseñamos y lo compilamos.",
+    "description": "Sciox es un estudio de software. No entregamos solo código: entregamos proyectos con algo especial, porque creemos que la tecnología seria también puede ser creativa.",
     "team": {
       "marianie": {
         "role": "Fundadora y CEO · Desarrollo y diseño",
@@ -105,7 +105,7 @@
     "steps": [
       {
         "label": "IDEA",
-        "title": "Tu idea tiene un factor X",
+        "title": "Escuchamos tu idea",
         "text": "Todo empieza con una conversación. Escuchamos tu idea y encontramos lo que la hace única."
       },
       {
@@ -127,7 +127,7 @@
   },
   "Meta": {
     "title": "Sciox Software Studio",
-    "description": "Software a la medida, desarrollo web, apps móviles y ciencia de datos. Tu idea tiene un factor X: nosotros lo compilamos."
+    "description": "Software a la medida, páginas web, apps móviles e inteligencia artificial. Ciencia para resolver tu incógnita, un ciclo a la vez."
   },
   "Music": {
     "play": "Reproducir música",
@@ -139,7 +139,7 @@
     "home": "Ir al inicio"
   },
   "Footer": {
-    "tagline": "Tu idea tiene un factor X. Nosotros lo compilamos.",
+    "tagline": "Code. Create. Play.",
     "explore": "Explorar",
     "follow": "Síguenos",
     "madeIn": "Hecho con código en Medellín, Colombia.",
