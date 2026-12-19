@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import NavAnchor from "./NavAnchor";
 
 type Link = { href: string; label: string };
 
@@ -60,7 +61,7 @@ export default function MobileMenu({
           <div className="fixed inset-0 z-40 flex animate-fade-in flex-col justify-center bg-sciox-black/95 px-8 backdrop-blur-xl md:hidden">
             <nav className="space-y-8">
               {links.map((link, i) => (
-                <a
+                <NavAnchor
                   key={link.href}
                   href={link.href}
                   onClick={close}
@@ -71,18 +72,18 @@ export default function MobileMenu({
                     [0{i + 1}]
                   </span>
                   <span className="font-display text-3xl">{link.label}</span>
-                </a>
+                </NavAnchor>
               ))}
             </nav>
 
-            <a
+            <NavAnchor
               href={contactHref}
               onClick={close}
               className="mt-14 inline-block w-fit animate-fade-up rounded-full bg-sciox-green px-8 py-3 text-sciox-black"
               style={{ animationDelay: `${100 + links.length * 80}ms` }}
             >
               {contactLabel} →
-            </a>
+            </NavAnchor>
           </div>,
           document.body
         )}

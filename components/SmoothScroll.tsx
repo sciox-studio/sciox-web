@@ -14,7 +14,11 @@ export default function SmoothScroll({
   children: React.ReactNode;
 }) {
   useEffect(() => {
-    const lenis = new Lenis({ duration: 1.2, anchors: { offset: -100 } });
+    // Cuánto espacio dejar arriba al saltar a una sección con el menú.
+    // Computador: las secciones ya traen 128 px de aire arriba, así que casi no hace falta más.
+    // Celular: dejamos 100 px para que el título no quede debajo del menú.
+    const offset = window.matchMedia("(min-width: 768px)").matches ? -10 : -100;
+    const lenis = new Lenis({ duration: 1.2, anchors: { offset } });
 
     lenis.on("scroll", ScrollTrigger.update);
 

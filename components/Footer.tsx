@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getPosts } from "@/lib/blog";
+import NavAnchor from "./NavAnchor";
 
 // El año se calcula al publicar y queda guardado en caché.
 // (Con cacheComponents, Next.js no deja usar new Date() suelto: daría un valor distinto en cada visita)
@@ -16,10 +17,10 @@ export default async function Footer() {
   const home = `/${await getLocale()}`;
 
   const links = [
-    { href: `${home}#services`, label: nav("services") },
-    { href: `${home}#projects`, label: nav("projects") },
-    { href: `${home}#about`, label: nav("about") },
-    { href: `${home}#contact`, label: nav("contact") },
+    { href: "#services", label: nav("services") },
+    { href: "#projects", label: nav("projects") },
+    { href: "#about", label: nav("about") },
+    { href: "#contact", label: nav("contact") },
   ];
   if ((await getPosts()).length > 0) links.splice(3, 0, { href: `${home}/blog`, label: nav("blog") });
 
@@ -33,16 +34,16 @@ export default async function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-[2fr_1fr_1fr] md:py-20">
         {/* MARCA */}
         <div>
-          <a href={`${home}#inicio`} className="inline-block">
+          <NavAnchor href="#inicio" className="inline-block">
             <Image src="/logo-sciox.svg" alt="Sciox Software Studio" width={879} height={219} className="h-8 w-auto" />
-          </a>
+          </NavAnchor>
           <p className="mt-6 max-w-sm text-white/50">{t("tagline")}</p>
-          <a
-            href={`${home}#contact`}
+          <NavAnchor
+            href="#contact"
             className="mt-8 inline-block rounded-full border border-sciox-green/40 px-6 py-2.5 text-sm text-sciox-green transition hover:bg-sciox-green hover:text-sciox-black"
           >
             {t("cta")} →
-          </a>
+          </NavAnchor>
         </div>
 
         {/* NAVEGACIÓN */}
@@ -51,9 +52,9 @@ export default async function Footer() {
           <ul className="space-y-3 text-sm text-white/60">
             {links.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="transition hover:text-sciox-green">
+                <NavAnchor href={l.href} className="transition hover:text-sciox-green">
                   {l.label}
-                </a>
+                </NavAnchor>
               </li>
             ))}
           </ul>
