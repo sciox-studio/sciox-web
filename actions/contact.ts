@@ -1,5 +1,7 @@
 "use server";
 
+import { confirmationEmail } from "@/emails/confirmation";
+
 // "invalid" = faltan datos o están mal · "failed" = los datos están bien pero el correo no salió
 export type ContactValues = { name: string; email: string; service: string; idea: string };
 export type ContactState = {
@@ -21,12 +23,28 @@ function escapeHtml(text: string) {
     .replace(/'/g, "&#39;");
 }
 
+// Envía UN correo con la API de Resend: un POST con la llave en el encabezado Authorization.
+// Devuelve true si Resend lo aceptó.
+async function sendEmail(apiKey: string, payload: Record<string, unknown>) {
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    // Se ve en Vercel → Logs: ayuda a saber qué falló (llave mala, dominio sin verificar...)
+    console.error("Resend respondió con error:", res.status, await res.text());
+  }
+  return res.ok;
+}
+
 export async function sendContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
   const service = String(formData.get("service") ?? "").trim();
   const idea = String(formData.get("idea") ?? "").trim();
   const trap = String(formData.get("website") ?? ""); // campo invisible: solo lo llenan los robots
+  const locale = formData.get("locale") === "en" ? "en" : "es"; // idioma de la web, para la confirmación
   const values = { name, email, service, idea };
 
   // Trampa para bots: fingimos que todo salió bien, pero no enviamos nada
@@ -74,25 +92,31 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     </div>`;
 
   try {
-    // API de Resend: un POST con la llave en el encabezado Authorization
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: email, // al darle "Responder", le escribes a la persona que llenó el formulario
-        subject: `Nuevo proyecto: ${name} (${service || "sin servicio"})`,
-        html,
-        text: `Nombre: ${name}\nCorreo: ${email}\nServicio: ${service || "—"}\n\nIdea:\n${idea}`,
-      }),
+    // 1. El correo para ti, con los datos del cliente
+    const sent = await sendEmail(apiKey, {
+      from,
+      to: [to],
+      reply_to: email, // al darle "Responder", le escribes a la persona que llenó el formulario
+      subject: `Nuevo proyecto: ${name} (${service || "sin servicio"})`,
+      html,
+      text: `Nombre: ${name}\nCorreo: ${email}\nServicio: ${service || "—"}\n\nIdea:\n${idea}`,
     });
+    if (!sent) return { status: "failed", values };
 
-    if (!res.ok) {
-      // Se ve en Vercel → Logs: ayuda a saber qué falló (llave mala, dominio sin verificar...)
-      console.error("Resend respondió con error:", res.status, await res.text());
-      return { status: "failed", values };
-    }
+    // 2. La confirmación automática para el cliente.
+    // OJO: no incluye la idea que escribió. Cualquiera puede poner CUALQUIER correo en el formulario,
+    // y si repitiéramos su texto, alguien podría usar sciox.studio para mandar spam a otras personas.
+    // Si esta falla, no pasa nada grave: tu correo ya llegó, así que igual mostramos "recibido".
+    const confirmation = confirmationEmail({ name, service, locale });
+    await sendEmail(apiKey, {
+      from,
+      to: [email],
+      reply_to: to, // si el cliente responde, te llega a ti
+      subject: confirmation.subject,
+      html: confirmation.html,
+      text: confirmation.text,
+    }).catch((err) => console.error("No se pudo enviar la confirmación:", err));
+
     return { status: "success" };
   } catch (err) {
     console.error("No se pudo conectar con Resend:", err);

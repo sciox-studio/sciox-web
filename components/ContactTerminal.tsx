@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import { useLocale } from "next-intl";
 import { sendContact, type ContactState } from "@/actions/contact";
 
 type Labels = {
@@ -29,6 +30,7 @@ const inputClass =
 export default function ContactTerminal({ labels }: { labels: Labels }) {
   const [state, formAction, isPending] = useActionState(sendContact, initialState);
   const [progress, setProgress] = useState(0);
+  const locale = useLocale(); // se manda con el formulario para que la confirmación llegue en el idioma de la web
 
   // Mientras se envía, la barra avanza hasta 90% (el último 10% llega con la respuesta)
   useEffect(() => {
@@ -60,6 +62,7 @@ export default function ContactTerminal({ labels }: { labels: Labels }) {
       </div>
 
       <div className="space-y-6 p-6 md:p-8">
+        <input type="hidden" name="locale" value={locale} />
         {/* Trampa para bots: invisible para las personas. Si un robot la llena, el envío se ignora */}
         <input
           type="text"
