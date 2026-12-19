@@ -14,6 +14,11 @@ type Project = {
 
 type Phase = "idle" | "typing" | "compiling" | "done";
 
+// Tiempos de la animación (en milisegundos)
+const TYPE_MS = 22; // por cada letra del comando (antes 45)
+const TICK_MS = 45; // cada cuánto sube la barra
+const SHOW_MS = 9000; // cuánto se queda cada proyecto en pantalla (antes 6000)
+
 export default function ProjectsTerminal({
   projects,
   labels,
@@ -55,25 +60,25 @@ export default function ProjectsTerminal({
           clearInterval(id);
           setPhase("compiling");
         }
-      }, 45);
+      }, TYPE_MS);
       return () => clearInterval(id);
     }
 
     if (phase === "compiling") {
       let p = 0;
       const id = setInterval(() => {
-        p = Math.min(100, p + Math.random() * 6 + 2);
+        p = Math.min(100, p + Math.random() * 5 + 5); // entre 5% y 10% por paso: ~0.7 s
         setProgress(p);
         if (p >= 100) {
           clearInterval(id);
           setPhase("done");
         }
-      }, 50);
+      }, TICK_MS);
       return () => clearInterval(id);
     }
 
     if (phase === "done") {
-      const id = setTimeout(() => run((index + 1) % projects.length), 6000);
+      const id = setTimeout(() => run((index + 1) % projects.length), SHOW_MS);
       return () => clearTimeout(id);
     }
   }, [phase, index]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -89,6 +94,8 @@ export default function ProjectsTerminal({
   const blocks = Math.round(progress / 5);
   const bar = "█".repeat(blocks) + "░".repeat(20 - blocks);
   const isDone = phase === "done";
+  // La imagen se aclara junto con la barra: 0 = borrosa y oscura, 1 = nítida
+  const reveal = isDone ? 1 : phase === "compiling" ? progress / 100 : 0;
 
   return (
     <div ref={ref} className="grid items-stretch gap-6 md:grid-cols-2">
@@ -136,22 +143,34 @@ export default function ProjectsTerminal({
 
       {/* VISTA PREVIA DEL PROYECTO */}
       <div className="relative flex min-h-72 md:min-h-96 flex-col justify-end overflow-hidden rounded-2xl border border-white/10 bg-sciox-deep/40 p-8">
-        {/* Imagen de fondo: mientras compila se ve borrosa y oscura; al terminar, nítida */}
-        <Image
-          key={project.slug}
-          src={project.image}
-          alt={project.name}
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className={`object-cover object-[75%_center] transition-all duration-1000 ${
-            isDone ? "scale-100 opacity-100 blur-0" : "scale-110 opacity-30 blur-md"
-          }`}
-        />
+        {/* Imágenes de fondo: se cargan todas desde el principio (así el cambio de proyecto
+            es inmediato) y solo se ve la del proyecto actual. Se aclaran con la barra de %. */}
+        {projects.map((p, i) => {
+          const active = i === index;
+          const r = active ? reveal : 0;
+          return (
+            <Image
+              key={p.slug}
+              src={p.image}
+              alt={active ? p.name : ""}
+              aria-hidden={!active}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover object-[75%_center] transition-[opacity,filter,transform] duration-300 ease-out"
+              style={{
+                opacity: active ? 0.3 + 0.7 * r : 0,
+                filter: `blur(${(1 - r) * 12}px)`,
+                transform: `scale(${1.1 - 0.1 * r})`,
+              }}
+            />
+          );
+        })}
 
         {/* Degradado: oscurece la parte de abajo para que el texto se lea */}
         <div className="absolute inset-0 bg-linear-to-t from-sciox-black via-sciox-black/40 to-transparent" />
 
-        {!isDone && (
+        {/* "Compilando vista previa..." solo mientras se escribe el comando */}
+        {(phase === "idle" || phase === "typing") && (
           <p className="absolute inset-0 m-auto flex h-fit items-center justify-center gap-2 font-mono text-sm text-white/60">
             <span className="h-2 w-2 animate-pulse rounded-full bg-sciox-green" />
             {labels.waiting}

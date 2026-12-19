@@ -5,8 +5,8 @@ const PROJECTS = ["juramento", "parche"] as const;
 
 // Las imágenes no se traducen, por eso viven aquí y no en el JSON
 const IMAGES: Record<(typeof PROJECTS)[number], string> = {
-  juramento: "/projects/el-ultimo-juramento.png",
-  parche: "/projects/parche-coffee.png",
+  juramento: "/projects/el-ultimo-juramento.webp",
+  parche: "/projects/parche-coffee.webp",
 };
 
 export default async function Projects() {
