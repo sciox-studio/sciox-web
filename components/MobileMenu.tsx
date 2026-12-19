@@ -7,10 +7,12 @@ type Link = { href: string; label: string };
 
 export default function MobileMenu({
   links,
+  contactHref,
   contactLabel,
   labels,
 }: {
   links: Link[];
+  contactHref: string;
   contactLabel: string;
   labels: { open: string; close: string };
 }) {
@@ -74,7 +76,7 @@ export default function MobileMenu({
             </nav>
 
             <a
-              href="#contact"
+              href={contactHref}
               onClick={close}
               className="mt-14 inline-block w-fit animate-fade-up rounded-full bg-sciox-green px-8 py-3 text-sciox-black"
               style={{ animationDelay: `${100 + links.length * 80}ms` }}

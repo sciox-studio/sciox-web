@@ -8,7 +8,8 @@
     "services": "Servicios",
     "projects": "Proyectos",
     "about": "Nosotros",
-    "contact": "Contáctanos"
+    "contact": "Contáctanos",
+    "blog": "Blog"
   },
   "Services": {
     "eyebrow": "SERVICIOS",
@@ -144,5 +145,19 @@
     "madeIn": "Hecho con código en Medellín, Colombia.",
     "rights": "Todos los derechos reservados.",
     "cta": "¿Tienes una idea? Hablemos"
+  },
+  "Blog": {
+    "eyebrow": "// BITÁCORA",
+    "title": "Blog",
+    "description": "Lo que aprendemos construyendo software: ideas, procesos y decisiones detrás de cada proyecto.",
+    "spanishOnly": "",
+    "empty": "pronto publicamos el primer artículo",
+    "minutes": "min de lectura",
+    "read": "Leer",
+    "draft": "borrador",
+    "back": "Volver al blog",
+    "ctaTitle": "¿Tienes una idea dando vueltas?",
+    "ctaText": "Cuéntanosla. Te respondemos en menos de 48 horas.",
+    "ctaButton": "Hablemos"
   }
 }

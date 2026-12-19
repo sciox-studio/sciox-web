@@ -59,10 +59,11 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body className="font-sans antialiased" suppressHydrationWarning>
-        {/* Antes de pintar: si ya vio el preloader en esta visita, lo esconde */}
+        {/* Antes de pintar: si ya vio el preloader en esta visita, o si no está en el inicio
+            (por ejemplo en el blog), esconde la pantalla de carga */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem("sciox-loaded")==="1")document.documentElement.setAttribute("data-sciox-loaded","")}catch(e){}`,
+            __html: `try{if(sessionStorage.getItem("sciox-loaded")==="1"||["/","/es","/es/","/en","/en/"].indexOf(location.pathname)<0)document.documentElement.setAttribute("data-sciox-loaded","")}catch(e){}`,
           }}
         />
         <NextIntlClientProvider>

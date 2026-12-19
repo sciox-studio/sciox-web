@@ -1,0 +1,36 @@
+export const metadata = {
+  title: "Plantilla: así se escribe un artículo",
+  description: "Ejemplo de formato para los artículos del blog de Sciox. Es un borrador: solo se ve en tu computador.",
+  date: "2026-12-19",
+  tags: ["guía"],
+  draft: true,
+};
+
+Este archivo es una **plantilla**. Como tiene `draft: true`, solo aparece cuando corres `npm run dev`; en sciox.studio no se ve.
+
+Para crear un artículo nuevo: copia este archivo, cámbiale el nombre (ese nombre será la dirección, por ejemplo `content/blog/mi-articulo.mdx` → `sciox.studio/es/blog/mi-articulo`), cambia la metadata de arriba y quita `draft: true` cuando quieras publicarlo.
+
+## Así se hace un subtítulo
+
+Un párrafo normal. Puedes poner **negrita**, *cursiva* y [enlaces](https://www.sciox.studio).
+
+### Y un subtítulo más pequeño
+
+- Una lista
+- con viñetas
+- verdes
+
+1. O una lista
+2. numerada
+
+> Una cita destacada, para la frase que quieres que se quede en la cabeza del lector.
+
+Código dentro del texto: `npm run dev`. Y un bloque de código:
+
+```ts
+const sciox = "Tu idea tiene un factor X";
+```
+
+---
+
+Fin de la plantilla.

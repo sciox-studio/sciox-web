@@ -26,6 +26,15 @@ export default function Preloader() {
         seen = sessionStorage.getItem(KEY) === "1";
       } catch {}
 
+      // Fuera del inicio (por ejemplo en el blog) no hay intro: el script del layout
+      // ya marcó la página como cargada. Lo guardamos para que al volver al inicio tampoco salga.
+      if (html.hasAttribute("data-sciox-loaded")) {
+        seen = true;
+        try {
+          sessionStorage.setItem(KEY, "1");
+        } catch {}
+      }
+
       // Ya lo vio en esta visita → no hay pantalla de carga
       if (seen) {
         html.setAttribute("data-sciox-loaded", "");

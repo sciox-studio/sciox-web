@@ -8,7 +8,8 @@
     "services": "Services",
     "projects": "Projects",
     "about": "About",
-    "contact": "Contact us"
+    "contact": "Contact us",
+    "blog": "Blog"
   },
   "Services": {
     "eyebrow": "SERVICES",
@@ -144,5 +145,19 @@
     "madeIn": "Made with code in Medellín, Colombia.",
     "rights": "All rights reserved.",
     "cta": "Got an idea? Let’s talk"
+  },
+  "Blog": {
+    "eyebrow": "// LOGBOOK",
+    "title": "Blog",
+    "description": "What we learn while building software: ideas, processes and the decisions behind each project.",
+    "spanishOnly": "Articles are written in Spanish",
+    "empty": "first article coming soon",
+    "minutes": "min read",
+    "read": "Read",
+    "draft": "draft",
+    "back": "Back to blog",
+    "ctaTitle": "Got an idea on your mind?",
+    "ctaText": "Tell us about it. We reply in under 48 hours.",
+    "ctaButton": "Let’s talk"
   }
 }
