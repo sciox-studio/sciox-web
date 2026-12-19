@@ -27,9 +27,17 @@
         "title": "Mobile apps",
         "description": "iOS and Android apps, from the idea to publishing on the App Store and Google Play."
       },
+      "whatsapp": {
+        "title": "WhatsApp automation",
+        "description": "Auto-replies, catalog, orders and bookings on your business WhatsApp, 24/7."
+      },
       "data": {
-        "title": "Data science",
+        "title": "Data & artificial intelligence",
         "description": "We turn your data into decisions: analytics, dashboards and AI models."
+      },
+      "games": {
+        "title": "Video games",
+        "description": "Mobile games with their own story and design, like El Último Juramento."
       }
     }
   },
@@ -106,7 +114,7 @@
       {
         "label": "IDEA",
         "title": "We listen to your idea",
-        "text": "It all starts with a conversation. We listen to your idea and find what makes it unique."
+        "text": "It all starts with a conversation: we get to know your business and what makes your idea unique."
       },
       {
         "label": "DESIGN",

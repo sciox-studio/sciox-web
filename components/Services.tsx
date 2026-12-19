@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import GlowCard from "./GlowCard";
 
-const SERVICES = ["software", "web", "mobile", "data"] as const;
+const SERVICES = ["software", "web", "mobile", "whatsapp", "data", "games"] as const;
 
 export default async function Services() {
   const t = await getTranslations("Services");
@@ -15,7 +15,7 @@ export default async function Services() {
         {t("title")}
       </h2>
 
-      <div className="mt-10 md:mt-16 grid gap-6 md:grid-cols-2">
+      <div className="mt-10 md:mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((key, i) => (
           <GlowCard key={key}>
             <span className="text-xs tracking-[0.3em] text-white/40">

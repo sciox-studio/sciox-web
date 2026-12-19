@@ -27,9 +27,17 @@
         "title": "Apps móviles",
         "description": "Apps para iOS y Android, desde la idea hasta publicarlas en App Store y Google Play."
       },
+      "whatsapp": {
+        "title": "Automatización de WhatsApp",
+        "description": "Respuestas automáticas, catálogo, pedidos y citas en el WhatsApp de tu negocio, las 24 horas."
+      },
       "data": {
-        "title": "Ciencia de datos",
+        "title": "Datos e inteligencia artificial",
         "description": "Convertimos tus datos en decisiones: análisis, dashboards y modelos con IA."
+      },
+      "games": {
+        "title": "Videojuegos",
+        "description": "Juegos para celular con historia y diseño propios, como El Último Juramento."
       }
     }
   },
@@ -106,7 +114,7 @@
       {
         "label": "IDEA",
         "title": "Escuchamos tu idea",
-        "text": "Todo empieza con una conversación. Escuchamos tu idea y encontramos lo que la hace única."
+        "text": "Todo empieza con una conversación: entendemos tu negocio y lo que hace única tu idea."
       },
       {
         "label": "DISEÑO",
