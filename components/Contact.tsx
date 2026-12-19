@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import ContactTerminal from "./ContactTerminal";
 
-const SERVICES = ["web", "app", "software", "data"] as const;
+const SERVICES = ["web", "app", "software", "whatsapp", "data", "game"] as const;
 
 export default async function Contact() {
   const t = await getTranslations("Contact");

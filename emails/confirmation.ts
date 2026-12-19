@@ -27,7 +27,7 @@ const copy = {
     intro: "¡Gracias por escribirnos! Recibimos tu idea y ya la estamos revisando.",
     promise: 'Te respondemos en menos de <strong style="color:#39FF88">48 horas</strong> con los siguientes pasos.',
     service: "Servicio",
-    services: { web: "Web", app: "App", software: "Software a la medida", data: "Datos" } as Record<string, string>,
+    services: { web: "Web", app: "App", software: "Software a la medida", whatsapp: "Automatización de WhatsApp", data: "Datos e inteligencia artificial", game: "Videojuego" } as Record<string, string>,
     status: "compilando tu idea…",
     meanwhile: "Mientras tanto, conoce más de lo que hacemos:",
     visit: "Visitar sciox.studio",
@@ -42,7 +42,7 @@ const copy = {
     intro: "Thanks for reaching out! We received your idea and we're already looking at it.",
     promise: 'We\'ll get back to you within <strong style="color:#39FF88">48 hours</strong> with the next steps.',
     service: "Service",
-    services: { web: "Web", app: "App", software: "Custom software", data: "Data" } as Record<string, string>,
+    services: { web: "Web", app: "App", software: "Custom software", whatsapp: "WhatsApp automation", data: "Data & artificial intelligence", game: "Video game" } as Record<string, string>,
     status: "compiling your idea…",
     meanwhile: "In the meantime, learn more about what we do:",
     visit: "Visit sciox.studio",
@@ -57,7 +57,9 @@ export function confirmationEmail({ name, service, locale }: { name: string; ser
   // Saludo más cercano: solo el primer nombre ("Juliet Vasquez" → "Juliet")
   const firstName = name.split(/\s+/)[0] || name;
   const safeName = escapeHtml(firstName);
-  const serviceLabel = escapeHtml(t.services[service] ?? service ?? "—");
+  // Object.hasOwn: solo acepta los servicios de la lista (no "toString" ni cosas raras)
+  const serviceText = (Object.hasOwn(t.services, service) ? t.services[service] : service) || "—";
+  const serviceLabel = escapeHtml(serviceText);
 
   const html = `<!DOCTYPE html>
 <html lang="${locale}">
@@ -144,7 +146,7 @@ export function confirmationEmail({ name, service, locale }: { name: string; ser
     t.intro,
     t.promise.replace(/<[^>]+>/g, ""),
     "",
-    `${t.service}: ${t.services[service] ?? service ?? "—"}`,
+    `${t.service}: ${serviceText}`,
     "",
     `${t.visit}: ${SITE}`,
     t.reply,

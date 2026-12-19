@@ -86,7 +86,7 @@
   },
   "Contact": {
     "eyebrow": "CONTACT",
-    "title": "Shall we compile yours?",
+    "title": "Shall we compile your idea?",
     "subtitle": "Tell us your idea. We reply in under 48 hours.",
     "command": "sciox init your-project",
     "name": "name",
@@ -100,7 +100,9 @@
       "web": "web",
       "app": "app",
       "software": "software",
-      "data": "data"
+      "whatsapp": "whatsapp",
+      "data": "data & AI",
+      "game": "game"
     },
     "submit": "Send",
     "sending": "compiling",

@@ -86,7 +86,7 @@
   },
   "Contact": {
     "eyebrow": "CONTACTO",
-    "title": "¿Compilamos la tuya?",
+    "title": "¿Compilamos tu idea?",
     "subtitle": "Cuéntanos tu idea. Te respondemos en menos de 48 horas.",
     "command": "sciox init tu-proyecto",
     "name": "nombre",
@@ -100,7 +100,9 @@
       "web": "web",
       "app": "app",
       "software": "software",
-      "data": "datos"
+      "whatsapp": "whatsapp",
+      "data": "datos e IA",
+      "game": "juego"
     },
     "submit": "Enviar",
     "sending": "compilando",

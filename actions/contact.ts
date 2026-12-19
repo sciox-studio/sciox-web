@@ -13,6 +13,16 @@ export type ContactState = {
 // Límites de largo: evitan que alguien mande textos gigantes
 const MAX = { name: 120, email: 200, service: 40, idea: 5000 };
 
+// Nombre de cada servicio para el correo que te llega a ti
+const SERVICE_LABELS: Record<string, string> = {
+  web: "Web",
+  app: "App móvil",
+  software: "Software a la medida",
+  whatsapp: "Automatización de WhatsApp",
+  data: "Datos e IA",
+  game: "Videojuego",
+};
+
 // Convierte < > & " ' en texto inofensivo, para que nadie pueda meter código en tu correo
 function escapeHtml(text: string) {
   return text
@@ -46,6 +56,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   const trap = String(formData.get("website") ?? ""); // campo invisible: solo lo llenan los robots
   const locale = formData.get("locale") === "en" ? "en" : "es"; // idioma de la web, para la confirmación
   const values = { name, email, service, idea };
+  const serviceLabel = Object.hasOwn(SERVICE_LABELS, service) ? SERVICE_LABELS[service] : service;
 
   // Trampa para bots: fingimos que todo salió bien, pero no enviamos nada
   if (trap) return { status: "success" };
@@ -85,7 +96,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
       <h2 style="color:#0A2E1F">📩 Nuevo proyecto desde sciox.studio</h2>
       <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
       <p><strong>Correo:</strong> ${escapeHtml(email)}</p>
-      <p><strong>Servicio:</strong> ${escapeHtml(service || "—")}</p>
+      <p><strong>Servicio:</strong> ${escapeHtml(serviceLabel || "—")}</p>
       <p><strong>Idea:</strong></p>
       <p style="white-space: pre-wrap; background:#f4f4f4; padding:12px; border-radius:8px">${escapeHtml(idea)}</p>
       <p style="color:#888; font-size:12px">Dale "Responder" para escribirle directamente a ${escapeHtml(name)}.</p>
@@ -97,9 +108,9 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
       from,
       to: [to],
       reply_to: email, // al darle "Responder", le escribes a la persona que llenó el formulario
-      subject: `Nuevo proyecto: ${name} (${service || "sin servicio"})`,
+      subject: `Nuevo proyecto: ${name} (${serviceLabel || "sin servicio"})`,
       html,
-      text: `Nombre: ${name}\nCorreo: ${email}\nServicio: ${service || "—"}\n\nIdea:\n${idea}`,
+      text: `Nombre: ${name}\nCorreo: ${email}\nServicio: ${serviceLabel || "—"}\n\nIdea:\n${idea}`,
     });
     if (!sent) return { status: "failed", values };
 
