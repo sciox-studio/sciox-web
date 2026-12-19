@@ -18,6 +18,7 @@ type Labels = {
   sending: string;
   success: string;
   error: string;
+  failed: string;
 };
 
 const initialState: ContactState = { status: "idle" };
@@ -39,6 +40,8 @@ export default function ContactTerminal({ labels }: { labels: Labels }) {
   }, [isPending]);
 
   const sent = state.status === "success" && !isPending;
+  // React 19 limpia el formulario después de enviarlo. Si falló, lo volvemos a llenar con lo que escribió
+  const v = state.values;
   const shown = sent ? 100 : progress;
   const blocks = Math.round(shown / 5);
   const bar = "█".repeat(blocks) + "░".repeat(20 - blocks);
@@ -57,18 +60,40 @@ export default function ContactTerminal({ labels }: { labels: Labels }) {
       </div>
 
       <div className="space-y-6 p-6 md:p-8">
+        {/* Trampa para bots: invisible para las personas. Si un robot la llena, el envío se ignora */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="absolute -left-[9999px] h-0 w-0 opacity-0"
+        />
         <p>
           <span className="text-sciox-green">$</span> {labels.command}
         </p>
 
         <label className="flex flex-col gap-2 md:flex-row md:items-center">
           <span className="w-28 shrink-0 text-sciox-green">&gt; {labels.name}:</span>
-          <input name="name" required placeholder={labels.namePlaceholder} className={inputClass} />
+          <input
+            name="name"
+            required
+            defaultValue={v?.name}
+            placeholder={labels.namePlaceholder}
+            className={inputClass}
+          />
         </label>
 
         <label className="flex flex-col gap-2 md:flex-row md:items-center">
           <span className="w-28 shrink-0 text-sciox-green">&gt; {labels.email}:</span>
-          <input name="email" type="email" required placeholder={labels.emailPlaceholder} className={inputClass} />
+          <input
+            name="email"
+            type="email"
+            required
+            defaultValue={v?.email}
+            placeholder={labels.emailPlaceholder}
+            className={inputClass}
+          />
         </label>
 
         <div className="flex flex-col gap-2 md:flex-row md:items-center">
@@ -79,7 +104,13 @@ export default function ContactTerminal({ labels }: { labels: Labels }) {
                 key={s.value}
                 className="cursor-pointer rounded-md border border-white/15 px-3 py-1 text-white/50 transition hover:text-white has-checked:border-sciox-green has-checked:bg-sciox-green/15 has-checked:text-sciox-green"
               >
-                <input type="radio" name="service" value={s.value} defaultChecked={i === 0} className="sr-only" />
+                <input
+                  type="radio"
+                  name="service"
+                  value={s.value}
+                  defaultChecked={v ? v.service === s.value : i === 0}
+                  className="sr-only"
+                />
                 [{s.label}]
               </label>
             ))}
@@ -88,7 +119,14 @@ export default function ContactTerminal({ labels }: { labels: Labels }) {
 
         <label className="flex flex-col gap-2 md:flex-row md:items-start">
           <span className="w-28 shrink-0 text-sciox-green">&gt; {labels.idea}:</span>
-          <textarea name="idea" required rows={3} placeholder={labels.ideaPlaceholder} className={`${inputClass} resize-none`} />
+          <textarea
+            name="idea"
+            required
+            rows={3}
+            defaultValue={v?.idea}
+            placeholder={labels.ideaPlaceholder}
+            className={`${inputClass} resize-none`}
+          />
         </label>
 
         <button
@@ -105,8 +143,14 @@ export default function ContactTerminal({ labels }: { labels: Labels }) {
           </p>
         )}
         {sent && <p className="text-sciox-green">✓ {labels.success}</p>}
-        {state.status === "error" && !isPending && (
-          <p className="text-red-400">✗ {labels.error}</p>
+        {state.status === "invalid" && !isPending && <p className="text-red-400">✗ {labels.error}</p>}
+        {state.status === "failed" && !isPending && (
+          <p className="text-red-400">
+            ✗ {labels.failed}{" "}
+            <a href="mailto:direccion@sciox.studio" className="underline hover:text-sciox-green">
+              direccion@sciox.studio
+            </a>
+          </p>
         )}
       </div>
     </form>

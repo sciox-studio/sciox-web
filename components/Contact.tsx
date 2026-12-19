@@ -36,6 +36,7 @@ export default async function Contact() {
             sending: t("sending"),
             success: t("success"),
             error: t("error"),
+            failed: t("failed"),
           }}
         />
       </div>

@@ -97,7 +97,8 @@
     "sending": "compilando",
     "success": "¡Recibido! Te escribimos pronto.",
     "error": "Falta algo por compilar: revisa los campos.",
-    "window": "sciox — nuevo-proyecto"
+    "window": "sciox — nuevo-proyecto",
+    "failed": "No pudimos enviar tu mensaje. Escríbenos directo a"
   },
   "Process": {
     "steps": [

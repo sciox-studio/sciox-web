@@ -97,7 +97,8 @@
     "sending": "compiling",
     "success": "Received! We'll write to you soon.",
     "error": "Something's missing: check the fields.",
-    "window": "sciox — new-project"
+    "window": "sciox — new-project",
+    "failed": "We couldn't send your message. Email us directly at"
   },
   "Process": {
     "steps": [
