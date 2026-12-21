@@ -8,6 +8,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import MusicToggle from "@/components/MusicToggle";
 import Preloader from "@/components/Preloader";
+import OrganizationSchema from "@/components/OrganizationSchema";
 import "../globals.css";
 
 const michroma = Michroma({
@@ -24,11 +25,18 @@ const lexend = Lexend({
 // La metadata (título y descripción para Google) ahora sale del JSON según el idioma
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Meta");
+  const locale = await getLocale();
   return {
     // El dominio oficial: Next.js lo usa para armar la dirección completa de la imagen al compartir
     metadataBase: new URL("https://www.sciox.studio"),
     title: t("title"),
     description: t("description"),
+    // Le dice a Google cuál es la dirección oficial y que /es y /en son la misma página
+    // en dos idiomas (así no las ve como contenido repetido). El blog pone la suya propia.
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { es: "/es", en: "/en", "x-default": "/es" },
+    },
     // Open Graph: lo que leen WhatsApp, LinkedIn, Facebook... al compartir el link.
     // La imagen sale sola del archivo opengraph-image.jpg de esta carpeta.
     openGraph: {
@@ -66,6 +74,7 @@ export default async function LocaleLayout({
             __html: `try{if(sessionStorage.getItem("sciox-loaded")==="1"||["/","/es","/es/","/en","/en/"].indexOf(location.pathname)<0)document.documentElement.setAttribute("data-sciox-loaded","")}catch(e){}`,
           }}
         />
+        <OrganizationSchema />
         <NextIntlClientProvider>
           <Preloader />
           <SmoothScroll>
