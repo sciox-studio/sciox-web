@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import { Michroma, Lexend } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -84,6 +86,12 @@ export default async function LocaleLayout({
             <MusicToggle />
           </SmoothScroll>
         </NextIntlClientProvider>
+        {/* Vercel Analytics: cuenta visitas, de dónde vienen y desde qué dispositivo.
+            No usa cookies y solo funciona en la web publicada (en localhost no cuenta nada).
+            Suspense: lo pide cacheComponents porque Analytics lee la dirección de la página. */}
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
       </body>
     </html>
   );
