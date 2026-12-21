@@ -13,6 +13,12 @@ export type ContactState = {
 // Límites de largo: evitan que alguien mande textos gigantes
 const MAX = { name: 120, email: 200, service: 40, idea: 5000 };
 
+// Defensa contra robots: el navegador anota cuándo se abrió la página (campo "t").
+// Una persona tarda más de 3 s en escribir nombre, correo e idea; un robot que manda
+// los datos directo al servidor ni siquiera trae ese campo.
+const MIN_FILL_MS = 3000;
+const MAX_FILL_MS = 24 * 60 * 60 * 1000; // un día: más que eso es una página vieja o un truco
+
 // Nombre de cada servicio para el correo que te llega a ti
 const SERVICE_LABELS: Record<string, string> = {
   web: "Web",
@@ -56,10 +62,22 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   const trap = String(formData.get("website") ?? ""); // campo invisible: solo lo llenan los robots
   const locale = formData.get("locale") === "en" ? "en" : "es"; // idioma de la web, para la confirmación
   const values = { name, email, service, idea };
+  // Los mensajes de publicidad casi siempre traen enlaces. Igual te llegan, pero marcados,
+  // y a esa persona no le mandamos la confirmación automática.
+  const looksLikeSpam = /https?:\/\/|www\./i.test(idea);
   const serviceLabel = Object.hasOwn(SERVICE_LABELS, service) ? SERVICE_LABELS[service] : service;
 
   // Trampa para bots: fingimos que todo salió bien, pero no enviamos nada
   if (trap) return { status: "success" };
+
+  // ¿Abrió la página de verdad? Sin "t" o demasiado rápido = robot.
+  // También fingimos éxito, para que el robot no aprenda qué lo delató.
+  const startedAt = Number(formData.get("t"));
+  const elapsed = Date.now() - startedAt;
+  if (!startedAt || elapsed < MIN_FILL_MS || elapsed > MAX_FILL_MS) {
+    console.log("🤖 Formulario bloqueado (parece un robot):", { email, elapsed });
+    return { status: "success" };
+  }
 
   // Validación en el servidor: nunca confíes solo en el navegador
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -108,11 +126,14 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
       from,
       to: [to],
       reply_to: email, // al darle "Responder", le escribes a la persona que llenó el formulario
-      subject: `Nuevo proyecto: ${name} (${serviceLabel || "sin servicio"})`,
+      subject: `${looksLikeSpam ? "[Posible spam] " : ""}Nuevo proyecto: ${name} (${serviceLabel || "sin servicio"})`,
       html,
       text: `Nombre: ${name}\nCorreo: ${email}\nServicio: ${serviceLabel || "—"}\n\nIdea:\n${idea}`,
     });
     if (!sent) return { status: "failed", values };
+
+    // Si parece publicidad, no le respondemos automáticamente (cuidamos la reputación del dominio)
+    if (looksLikeSpam) return { status: "success" };
 
     // 2. La confirmación automática para el cliente.
     // OJO: no incluye la idea que escribió. Cualquiera puede poner CUALQUIER correo en el formulario,

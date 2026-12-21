@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
 import { sendContact, type ContactState } from "@/actions/contact";
 
@@ -32,6 +32,14 @@ export default function ContactTerminal({ labels }: { labels: Labels }) {
   const [progress, setProgress] = useState(0);
   const locale = useLocale(); // se manda con el formulario para que la confirmación llegue en el idioma de la web
 
+  // Defensa contra robots: anotamos cuándo se abrió la página. Al enviar, ese dato viaja en
+  // el campo oculto "t". Un robot que manda los datos sin abrir la página no lo tiene.
+  const openedAt = useRef(0);
+  const timeField = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
+
   // Mientras se envía, la barra avanza hasta 90% (el último 10% llega con la respuesta)
   useEffect(() => {
     if (!isPending) return;
@@ -51,7 +59,11 @@ export default function ContactTerminal({ labels }: { labels: Labels }) {
   return (
     <form
       action={formAction}
-      onSubmit={() => setProgress(0)}
+      onSubmit={() => {
+        setProgress(0);
+        // Se llena justo al enviar (React vacía el formulario después de cada envío)
+        if (timeField.current) timeField.current.value = String(openedAt.current);
+      }}
       className="rounded-2xl border border-white/10 bg-sciox-graphite/60 font-mono text-sm backdrop-blur-xl"
     >
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
@@ -63,6 +75,7 @@ export default function ContactTerminal({ labels }: { labels: Labels }) {
 
       <div className="space-y-6 p-6 md:p-8">
         <input type="hidden" name="locale" value={locale} />
+        <input ref={timeField} type="hidden" name="t" />
         {/* Trampa para bots: invisible para las personas. Si un robot la llena, el envío se ignora */}
         <input
           type="text"
