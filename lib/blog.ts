@@ -7,6 +7,7 @@ export type PostMeta = {
   description: string; // 1 o 2 frases: sale en el listado, en Google y al compartir
   date: string; // "AAAA-MM-DD"
   tags?: string[];
+  cover?: string; // imagen 16:9 en /public, ej. "/blog/mi-articulo/portada.jpg": sale en el listado y al compartir
   draft?: boolean; // true = borrador: solo se ve en tu computador (npm run dev)
 };
 

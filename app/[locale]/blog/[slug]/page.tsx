@@ -34,6 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: post.date,
       siteName: "Sciox Software Studio",
+      // La portada del artículo es la imagen al compartir (si no tiene, se usa la general del sitio)
+      ...(post.cover && { images: [{ url: post.cover, width: 1600, height: 900, alt: post.title }] }),
     },
   };
 }
