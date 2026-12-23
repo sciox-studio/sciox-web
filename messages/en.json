@@ -62,7 +62,8 @@
         "status": "In development",
         "description": "Medellín's coffee community: discover, rate and share your favorite spots."
       }
-    }
+    },
+    "viewProject": "View project"
   },
   "About": {
     "eyebrow": "ABOUT",
@@ -170,5 +171,43 @@
     "ctaText": "Tell us about it. We reply in under 48 hours.",
     "ctaButton": "Let’s talk",
     "new": "New"
+  },
+  "Juramento": {
+    "metaTitle": "El Último Juramento · Mobile game · Sciox",
+    "metaDescription": "A dark fantasy RPG for mobile where every decision changes your fate. Built by Sciox with React Native, Expo, Supabase and AI.",
+    "eyebrow": "MOBILE GAME · IN DEVELOPMENT",
+    "title": "El Último Juramento",
+    "tagline": "A dark fantasy RPG where every decision changes your fate.",
+    "scroll": "Scroll to explore",
+    "buildEyebrow": "HOW WE BUILD IT",
+    "buildTitle": "Built with",
+    "buildText": "One codebase for iPhone and Android, with your game saved in the cloud.",
+    "cards": [
+      {
+        "title": "One app, two stores",
+        "tech": "React Native · Expo",
+        "text": "We write the game once and it runs on iPhone and Android."
+      },
+      {
+        "title": "Your game, safe",
+        "tech": "Supabase",
+        "text": "Your progress, choices and inventory are saved in the cloud."
+      },
+      {
+        "title": "Art that comes alive",
+        "tech": "AI",
+        "text": "AI helps us create the art for every scene and bring the story to life."
+      }
+    ],
+    "trailerEyebrow": "TRAILER",
+    "trailerTitle": "Step into Kael's world",
+    "trailerSoon": "The trailer is in production",
+    "screensEyebrow": "HOW IT LOOKS",
+    "screensTitle": "Choices you can feel",
+    "screensText": "Kael's character sheet, an oath that can't be undone and the First Flame.",
+    "downloadTitle": "Coming soon to your phone",
+    "soon": "Coming soon",
+    "back": "Back to projects",
+    "compiling": "compiling"
   }
 }

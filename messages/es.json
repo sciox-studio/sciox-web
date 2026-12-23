@@ -62,7 +62,8 @@
         "status": "En desarrollo",
         "description": "La comunidad de cafés de Medellín: descubre, califica y comparte tus lugares favoritos."
       }
-    }
+    },
+    "viewProject": "Ver proyecto"
   },
   "About": {
     "eyebrow": "NOSOTROS",
@@ -170,5 +171,43 @@
     "ctaText": "Cuéntanosla. Te respondemos en menos de 48 horas.",
     "ctaButton": "Hablemos",
     "new": "Nuevo"
+  },
+  "Juramento": {
+    "metaTitle": "El Último Juramento · Juego móvil · Sciox",
+    "metaDescription": "Un RPG de fantasía oscura para celular donde cada decisión cambia tu destino. Hecho por Sciox con React Native, Expo, Supabase e IA.",
+    "eyebrow": "JUEGO MÓVIL · EN DESARROLLO",
+    "title": "El Último Juramento",
+    "tagline": "Un RPG de fantasía oscura donde cada decisión cambia tu destino.",
+    "scroll": "Baja para conocerlo",
+    "buildEyebrow": "CÓMO LO CONSTRUIMOS",
+    "buildTitle": "Hecho con",
+    "buildText": "Una sola base de código para iPhone y Android, con tu partida guardada en la nube.",
+    "cards": [
+      {
+        "title": "Una app, dos tiendas",
+        "tech": "React Native · Expo",
+        "text": "Escribimos el juego una vez y funciona en iPhone y en Android."
+      },
+      {
+        "title": "Tu partida, a salvo",
+        "tech": "Supabase",
+        "text": "Tu progreso, tus decisiones y tu inventario se guardan en la nube."
+      },
+      {
+        "title": "Arte que cobra vida",
+        "tech": "IA",
+        "text": "La IA nos ayuda a crear el arte de cada escena y a darle vida a la historia."
+      }
+    ],
+    "trailerEyebrow": "TRÁILER",
+    "trailerTitle": "Entra al mundo de Kael",
+    "trailerSoon": "El tráiler está en producción",
+    "screensEyebrow": "ASÍ SE VE",
+    "screensTitle": "Decisiones que se sienten",
+    "screensText": "La ficha de Kael, un juramento que no se puede deshacer y la Primera Llama.",
+    "downloadTitle": "Muy pronto en tu celular",
+    "soon": "Próximamente",
+    "back": "Volver a proyectos",
+    "compiling": "compilando"
   }
 }

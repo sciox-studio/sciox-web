@@ -10,6 +10,7 @@ type Project = {
   status: string;
   description: string;
   image: string;
+  href?: string; // si tiene página propia, aparece el botón "Ver proyecto"
 };
 
 type Phase = "idle" | "typing" | "compiling" | "done";
@@ -24,7 +25,12 @@ export default function ProjectsTerminal({
   labels,
 }: {
   projects: Project[];
-  labels: { compiling: string; success: string; waiting: string };
+  labels: {
+    compiling: string;
+    success: string;
+    waiting: string;
+    viewProject: string;
+  };
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -38,12 +44,15 @@ export default function ProjectsTerminal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setPhase("typing");
-        observer.disconnect();
-      }
-    }, { threshold: 0.15 }); // 15%: basta con que se asome (antes 40% y en pantallas bajitas nunca pasaba)
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPhase("typing");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    ); // 15%: basta con que se asome (antes 40% y en pantallas bajitas nunca pasaba)
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -122,6 +131,16 @@ export default function ProjectsTerminal({
           )}
 
           {isDone && <p className="text-sciox-green">✓ {labels.success}</p>}
+
+          {/* "Ver proyecto": solo en los proyectos que tienen página propia */}
+          {isDone && project.href && (
+            <a
+              href={project.href}
+              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-sciox-green/50 bg-sciox-green/10 px-4 py-2 text-sciox-green transition hover:bg-sciox-green hover:text-black"
+            >
+              {labels.viewProject} →
+            </a>
+          )}
         </div>
 
         <div className="flex flex-wrap gap-2 border-t border-white/10 p-4">
@@ -179,14 +198,18 @@ export default function ProjectsTerminal({
 
         <div
           className={`relative transition-all duration-700 ${
-            isDone ? "translate-y-0 opacity-100 blur-0" : "translate-y-6 opacity-0 blur-sm"
+            isDone
+              ? "translate-y-0 opacity-100 blur-0"
+              : "translate-y-6 opacity-0 blur-sm"
           }`}
         >
           <span className="inline-flex items-center gap-2 text-xs tracking-[0.2em] text-sciox-green uppercase">
             <span className="h-2 w-2 animate-pulse rounded-full bg-sciox-green" />
             {project.status}
           </span>
-          <h3 className="mt-6 font-display text-3xl md:text-4xl">{project.name}</h3>
+          <h3 className="mt-6 font-display text-3xl md:text-4xl">
+            {project.name}
+          </h3>
           <p className="mt-2 text-white/50">{project.type}</p>
           <p className="mt-6 max-w-md text-white/70">{project.description}</p>
         </div>

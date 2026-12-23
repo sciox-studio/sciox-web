@@ -16,6 +16,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
       alternates: { languages: { es: `${SITE}/es`, en: `${SITE}/en` } },
     })),
+    // Páginas de proyectos, en los dos idiomas
+    ...(["es", "en"] as const).map((locale) => ({
+      url: `${SITE}/${locale}/proyectos/el-ultimo-juramento`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      alternates: {
+        languages: {
+          es: `${SITE}/es/proyectos/el-ultimo-juramento`,
+          en: `${SITE}/en/proyectos/el-ultimo-juramento`,
+        },
+      },
+    })),
     { url: `${SITE}/es/blog`, changeFrequency: "weekly", priority: 0.7 },
     // Un enlace por cada artículo publicado (los borradores no salen)
     ...posts.map((post) => ({

@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import ProjectsTerminal from "./ProjectsTerminal";
 
 const PROJECTS = ["juramento", "parche"] as const;
@@ -9,8 +9,14 @@ const IMAGES: Record<(typeof PROJECTS)[number], string> = {
   parche: "/projects/parche-coffee.webp",
 };
 
+// Proyectos con página propia (botón "Ver proyecto")
+const PAGES: Partial<Record<(typeof PROJECTS)[number], string>> = {
+  juramento: "proyectos/el-ultimo-juramento",
+};
+
 export default async function Projects() {
   const t = await getTranslations("Projects");
+  const locale = await getLocale();
 
   const projects = PROJECTS.map((key) => ({
     slug: t(`items.${key}.slug`),
@@ -19,6 +25,7 @@ export default async function Projects() {
     status: t(`items.${key}.status`),
     description: t(`items.${key}.description`),
     image: IMAGES[key],
+    href: PAGES[key] && `/${locale}/${PAGES[key]}`,
   }));
 
   return (
@@ -37,6 +44,7 @@ export default async function Projects() {
             compiling: t("compiling"),
             success: t("success"),
             waiting: t("waiting"),
+            viewProject: t("viewProject"),
           }}
         />
       </div>
