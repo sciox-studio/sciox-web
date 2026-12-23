@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import ProcessKeys from "./ProcessKeys";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -29,6 +30,7 @@ export default function ProcessScenes({ steps }: { steps: Step[] }) {
 
       scenes.forEach((scene, i) => {
         const items = scene.querySelectorAll(".reveal");
+        tl.addLabel(`paso${i}`); // aquí empieza el paso i: lo usamos para oprimir su tecla
 
         // Las escenas 2, 3 y 4 empiezan escondidas debajo de su "ranura"
         if (i > 0) {
@@ -42,6 +44,40 @@ export default function ProcessScenes({ steps }: { steps: Step[] }) {
         // Todas menos la última salen hacia arriba
         if (i < scenes.length - 1) {
           tl.to(items, { yPercent: -120, opacity: 0, stagger: 0.04, duration: 0.5 });
+        }
+      });
+
+      // Teclas: en cada paso se hunde la suya y se ilumina; la anterior vuelve a subir
+      // y su texto queda verde, como "paso hecho". Con scrub, al subir el scroll se deshace solo.
+      const GREEN_TOP = "radial-gradient(ellipse 75% 70% at 50% 46%, #2ff07e 55%, #7dffb4 100%)";
+      const keyEl = (i: number) => container.current?.querySelector<HTMLElement>(`.process-key-${i}`);
+
+      steps.forEach((_, i) => {
+        const key = keyEl(i);
+        if (!key) return;
+        const h = Number(key.dataset.h); // altura de esta tecla
+        const top = key.querySelector(".key-top");
+        const at = `paso${i}`;
+
+        // Se hunde hasta un tercio de su altura
+        tl.to(key, { "--d": `${h * 0.3}px`, duration: 0.25, ease: "power2.in" }, at);
+        if (i < steps.length - 1) {
+          tl.to(top, { background: GREEN_TOP, color: "#0B0B0C", duration: 0.25 }, at);
+        } else {
+          // El Enter de vidrio: la S de neón de adentro se enciende por completo
+          tl.to(key.querySelector(".neon-s"), { opacity: 1, scale: 1.08, duration: 0.3 }, at);
+          tl.to(top, { boxShadow: "inset 0 0 40px rgba(57,255,136,0.35), 0 0 60px 8px rgba(57,255,136,0.35)", duration: 0.3 }, at);
+        }
+
+        // La tecla anterior vuelve a subir, a su color, con el texto verde: "paso hecho"
+        const prev = i > 0 ? keyEl(i - 1) : null;
+        if (prev) {
+          tl.to(prev, { "--d": `${prev.dataset.h}px`, duration: 0.25, ease: "power2.out" }, at);
+          tl.to(
+            prev.querySelector(".key-top"),
+            { background: prev.dataset.top, color: prev.dataset.done, duration: 0.25 },
+            at
+          );
         }
       });
 
@@ -61,7 +97,7 @@ export default function ProcessScenes({ steps }: { steps: Step[] }) {
       {steps.map((step, i) => (
         <div
           key={step.label}
-          className="scene absolute inset-0 mx-auto flex max-w-7xl flex-col justify-center px-6"
+          className="scene absolute inset-0 mx-auto flex max-w-7xl flex-col justify-end px-6 pb-24 md:justify-center md:pb-0 md:pl-[52%]"
         >
           <span className="block overflow-hidden">
             <span className="reveal block font-mono text-xs tracking-[0.3em] text-sciox-green md:text-sm">
@@ -69,7 +105,7 @@ export default function ProcessScenes({ steps }: { steps: Step[] }) {
             </span>
           </span>
 
-          <h2 className="mt-6 font-display text-4xl leading-[1.1] uppercase sm:text-6xl md:text-8xl">
+          <h2 className="mt-6 font-display text-4xl leading-[1.1] uppercase sm:text-6xl md:text-5xl xl:text-6xl">
             {step.title.split(" ").map((word, j) => (
               // Cada palabra vive en una "ranura" con overflow-hidden:
               // al subir, parece que sale de una rendija
@@ -84,6 +120,13 @@ export default function ProcessScenes({ steps }: { steps: Step[] }) {
           </span>
         </div>
       ))}
+
+      {/* Teclado 3D: a la izquierda en computador (el hero ya tiene la S a la derecha), arriba en celular */}
+      <div className="absolute inset-x-0 top-[13%] flex justify-center md:inset-x-auto md:top-0 md:left-0 md:bottom-0 md:w-1/2 md:items-center md:pl-12">
+        <div className="scale-[0.52] sm:scale-75 md:scale-[0.7] lg:scale-[0.8] xl:scale-90 2xl:scale-100">
+          <ProcessKeys />
+        </div>
+      </div>
 
       {/* Barra de progreso */}
       <div className="absolute inset-x-6 bottom-10 mx-auto h-px max-w-7xl bg-white/10">
