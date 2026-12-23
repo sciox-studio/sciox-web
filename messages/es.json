@@ -208,6 +208,12 @@
     "downloadTitle": "Muy pronto en tu celular",
     "soon": "Próximamente",
     "back": "Volver a proyectos",
-    "compiling": "compilando"
+    "compiling": "compilando",
+    "heroAlt": "Kael, con capa y daga, en medio de una batalla nocturna entre fuego y estandartes",
+    "shareAlt": "El Último Juramento: Kael en medio de una batalla nocturna",
+    "screenAlts": [
+      "Portada del juego: Kael camina entre las ruinas de un pueblo bajo la tormenta",
+      "Ficha de Kael en el juego: instinto, objetos, vida y humanidad"
+    ]
   }
 }

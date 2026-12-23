@@ -8,7 +8,9 @@ import StoreBadges from "@/components/project/StoreBadges";
 import CompilingSlot from "@/components/project/CompilingSlot";
 
 // Imágenes y video del juego (no se traducen)
-const ART = "/projects/juramento/batalla.webp";
+const ART = "/projects/juramento/batalla.webp"; // portada de la página
+const SHARE = "/projects/juramento/compartir.jpg"; // vista previa al compartir (JPG 1200 × 630: WhatsApp y LinkedIn lo leen bien)
+const SHOWCASE_BG = "/projects/juramento/portada.webp"; // fondo desenfocado de "Así se ve" (otra escena, para no repetir)
 const SCREENS = [
   "/projects/juramento/portada.webp",
   "/projects/juramento/ficha.webp",
@@ -26,7 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: t("metaTitle"),
       description: t("metaDescription"),
-      images: [{ url: ART, width: 1920, height: 1080 }],
+      images: [{ url: SHARE, width: 1200, height: 630, alt: t("shareAlt") }],
+    },
+    // X (Twitter) usa su propia etiqueta: sin esto saldría el logo de Sciox
+    twitter: {
+      card: "summary_large_image",
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      images: [{ url: SHARE, alt: t("shareAlt") }],
     },
   };
 }
@@ -68,6 +77,7 @@ export default async function JuramentoPage() {
       <main>
         <ProjectHero
           image={ART}
+          imageAlt={t("heroAlt")}
           eyebrow={t("eyebrow")}
           title={t("title")}
           tagline={t("tagline")}
@@ -125,7 +135,13 @@ export default async function JuramentoPage() {
             title={t("screensTitle")}
             text={t("screensText")}
           />
-          <PhoneShowcase screens={SCREENS} background={ART} />
+          <PhoneShowcase
+            screens={SCREENS.map((src, i) => ({
+              src,
+              alt: (t.raw("screenAlts") as string[])[i] ?? "",
+            }))}
+            background={SHOWCASE_BG}
+          />
         </section>
 
         {/* 4. Descarga: próximamente */}

@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Props = {
   image: string;
+  imageAlt: string; // descripción de la imagen para Google y lectores de pantalla
   eyebrow: string;
   title: string;
   tagline: string;
@@ -20,6 +21,7 @@ type Props = {
 // y, al bajar, la imagen se aleja despacio mientras el texto se desvanece.
 export default function ProjectHero({
   image,
+  imageAlt,
   eyebrow,
   title,
   tagline,
@@ -65,7 +67,7 @@ export default function ProjectHero({
       <div className="hero-img absolute inset-0">
         <Image
           src={image}
-          alt=""
+          alt={imageAlt}
           fill
           priority
           sizes="100vw"

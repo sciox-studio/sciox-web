@@ -14,7 +14,7 @@ export default function PhoneShowcase({
   screens,
   background,
 }: {
-  screens: string[];
+  screens: { src: string; alt: string }[]; // alt = descripción de cada pantalla, para Google y accesibilidad
   background: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -58,7 +58,7 @@ export default function PhoneShowcase({
       <div className="absolute inset-0 bg-sciox-black/50" />
 
       <div className="relative flex items-center justify-center gap-4 md:gap-10">
-        {screens.map((src, i) => (
+        {screens.map(({ src, alt }, i) => (
           <div
             key={src}
             className={`showcase-phone relative aspect-[390/844] shrink-0 rounded-[2rem] border-[5px] border-[#1c1e1d] bg-black shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.08)] ${
@@ -73,7 +73,7 @@ export default function PhoneShowcase({
             <div className="absolute inset-0 overflow-hidden rounded-[1.7rem]">
               <Image
                 src={src}
-                alt=""
+                alt={alt}
                 fill
                 sizes="(min-width: 768px) 260px, 160px"
                 className="object-cover"

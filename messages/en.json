@@ -208,6 +208,12 @@
     "downloadTitle": "Coming soon to your phone",
     "soon": "Coming soon",
     "back": "Back to projects",
-    "compiling": "compiling"
+    "compiling": "compiling",
+    "heroAlt": "Kael, with cloak and dagger, in the middle of a night battle among fire and banners",
+    "shareAlt": "El Último Juramento: Kael in the middle of a night battle",
+    "screenAlts": [
+      "Game cover: Kael walks through the ruins of a village under the storm",
+      "Kael's character sheet in the game: instinct, items, health and humanity"
+    ]
   }
 }
