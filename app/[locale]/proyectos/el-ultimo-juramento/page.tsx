@@ -10,10 +10,9 @@ import CompilingSlot from "@/components/project/CompilingSlot";
 // Imágenes y video del juego (no se traducen)
 const ART = "/projects/juramento/batalla.webp";
 const SCREENS = [
+  "/projects/juramento/portada.webp",
   "/projects/juramento/ficha.webp",
-  "/projects/juramento/decision.webp",
-  "/projects/juramento/primera-llama.webp",
-];
+]; // solo vistas reales; las nuevas se agregan aquí
 const TRAILER: string | null = null; // 🎬 cuando esté listo: "/projects/juramento/trailer.mp4"
 const TECH = ["React Native", "Expo", "TypeScript", "Supabase", "IA"];
 

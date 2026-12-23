@@ -62,9 +62,12 @@ export default function PhoneShowcase({
           <div
             key={src}
             className={`showcase-phone relative aspect-[390/844] shrink-0 rounded-[2rem] border-[5px] border-[#1c1e1d] bg-black shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.08)] ${
-              i === 1
-                ? "z-10 w-40 sm:w-56 md:w-64"
-                : "w-28 opacity-90 sm:w-44 md:w-56"
+              // Con 3 celulares el del medio es más grande; con 1 o 2, todos iguales
+              screens.length !== 3
+                ? "w-36 sm:w-52 md:w-64"
+                : i === 1
+                  ? "z-10 w-40 sm:w-56 md:w-64"
+                  : "w-28 opacity-90 sm:w-44 md:w-56"
             }`}
           >
             <div className="absolute inset-0 overflow-hidden rounded-[1.7rem]">
