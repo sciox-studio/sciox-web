@@ -59,6 +59,8 @@ export default function ProcessScenes({ steps }: { steps: Step[] }) {
         const top = key.querySelector(".key-top");
         const at = `paso${i}`;
 
+        // Se enciende su borde de luz
+        tl.to(key.querySelector(".key-ring"), { opacity: 1, duration: 0.25 }, at);
         // Se hunde hasta un tercio de su altura
         tl.to(key, { "--d": `${h * 0.3}px`, duration: 0.25, ease: "power2.in" }, at);
         if (i < steps.length - 1) {
@@ -78,6 +80,8 @@ export default function ProcessScenes({ steps }: { steps: Step[] }) {
             { background: prev.dataset.top, color: prev.dataset.done, duration: 0.25 },
             at
           );
+          // El borde queda encendido suave: "paso hecho"
+          tl.to(prev.querySelector(".key-ring"), { opacity: 0.4, duration: 0.25 }, at);
         }
       });
 

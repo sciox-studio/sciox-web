@@ -179,6 +179,13 @@ export default function ProcessKeys() {
                     <div className="pointer-events-none absolute top-2 left-2 h-6 w-6 rounded-full bg-white/70 blur-md" />
                   </>
                 )}
+                {/* Borde de luz verde: ProcessScenes lo enciende al oprimir la tecla, como las tarjetas del blog */}
+                {isStep && (
+                  <div
+                    className="key-ring pointer-events-none absolute -inset-[2px] border-2 border-sciox-green opacity-0 shadow-[0_0_30px_4px_rgba(57,255,136,0.55)]"
+                    style={{ borderRadius: radius }}
+                  />
+                )}
                 <span className="relative self-end text-[10px] opacity-60">{k.small ?? ""}</span>
                 <span className={glass ? "relative text-lg font-semibold" : "key-label relative text-base"}>
                   {glass ? `⏎ ${k.label}` : k.label}
