@@ -6,6 +6,7 @@ import RiseCards from "@/components/project/RiseCards";
 import PhoneShowcase from "@/components/project/PhoneShowcase";
 import StoreBadges from "@/components/project/StoreBadges";
 import CompilingSlot from "@/components/project/CompilingSlot";
+import ShareButtons from "@/components/project/ShareButtons";
 
 // Imágenes y video del juego (no se traducen)
 const ART = "/projects/juramento/batalla.webp"; // portada de la página
@@ -151,6 +152,17 @@ export default async function JuramentoPage() {
           </h2>
           <div className="mt-10">
             <StoreBadges soon={t("soon")} />
+          </div>
+          <div className="mt-10">
+            <ShareButtons
+              url={`https://www.sciox.studio/${locale}/proyectos/el-ultimo-juramento`}
+              text={t("shareText")}
+              labels={{
+                share: t("share"),
+                copy: t("copyLink"),
+                copied: t("copied"),
+              }}
+            />
           </div>
           <a
             href={`/${locale}#projects`}
